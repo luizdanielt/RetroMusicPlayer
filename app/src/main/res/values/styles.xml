@@ -216,13 +216,22 @@
         <item name="android:windowSoftInputMode">adjustResize|stateVisible</item>
     </style>
 
+    <!-- Lado B: canto quase reto, cara de impresso, nao de card generico -->
+    <style name="ShapeAppearanceOverlay.LadoB.Editorial" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">4dp</item>
+    </style>
+
     <style name="HomeActionButton" parent="Widget.Material3.Button.ElevatedButton.Icon">
         <item name="android:paddingTop">16dp</item>
         <item name="android:paddingBottom">16dp</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
-        <item name="shapeAppearanceOverlay">
-            @style/ShapeAppearanceOverlay.Material3.FloatingActionButton
-        </item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.LadoB.Editorial</item>
+        <item name="strokeColor">@color/ladob_amber</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:fontFamily">@font/barlow_condensed_semibold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
         <item name="iconPadding">16dp</item>
         <item name="iconGravity">start</item>
         <item name="android:gravity">start|center_vertical</item>

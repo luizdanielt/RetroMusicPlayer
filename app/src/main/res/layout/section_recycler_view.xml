@@ -24,7 +24,11 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:padding="16dp"
+            android:fontFamily="@font/barlow_condensed_semibold"
+            android:letterSpacing="0.08"
+            android:textAllCaps="true"
             android:textAppearance="@style/TextViewHeadline6"
+            android:textSize="23sp"
             android:textStyle="bold"
             tools:text="@tools:sample/full_names" />
 

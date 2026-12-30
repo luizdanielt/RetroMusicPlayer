@@ -6,6 +6,10 @@
     android:paddingBottom="@dimen/mini_player_height">
 
     <include
+        android:id="@+id/card_ladob_header"
+        layout="@layout/card_ladob_header" />
+
+    <include
         android:id="@+id/card_credit"
         layout="@layout/card_credit" />
 
@@ -13,9 +17,6 @@
         android:id="@+id/card_retro_info"
         layout="@layout/card_retro_info" />
 
-    <include
-        android:id="@+id/card_social"
-        layout="@layout/card_social" />
 
     <include
         android:id="@+id/card_other"

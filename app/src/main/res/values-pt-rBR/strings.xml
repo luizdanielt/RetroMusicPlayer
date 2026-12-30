@@ -213,7 +213,7 @@
     <string name="light_theme_name">Claramente Branco</string>
     <string name="listeners_label">Ouvintes</string>
     <string name="lyrics">Letras</string>
-    <string name="made_with_love">Feito com ❤️ na Índia</string>
+    <string name="made_with_love">Feito por Daniel Tenório em Batalha, Alagoas</string>
     <string name="material">Material</string>
     <string name="md_error_label">Erro</string>
     <string name="md_storage_perm_error">Erro de permissão</string>
@@ -225,7 +225,7 @@
     <string name="my_name">Nome</string>
     <string name="my_top_tracks">Mais tocadas</string>
     <string name="never">Nunca</string>
-    <string name="new_music_mix">Novo Mix de Músicas</string>
+    <string name="new_music_mix">Virar o disco</string>
     <string name="new_playlist_title">Nova playlist</string>
     <string name="new_start_directory">%s é o novo diretório inicial.</string>
     <string name="next_song">Próxima música</string>
@@ -265,7 +265,7 @@
     <string name="personalize_settings_summary">Personalizar os controles na tela de reprodução e interface do usuário</string>
     <string name="pick_from_local_storage">Escolha do armazenamento local</string>
     <string name="pinterest_page">Pinterest</string>
-    <string name="pinterest_page_summary">Siga a página no Pinterest para se inspirar no design do Retro Music</string>
+    <string name="pinterest_page_summary">Notas de design do Lado B</string>
     <string name="plain">Plano</string>
     <string name="playback_pitch">Tom</string>
     <string name="playback_settings">Configurações de Reprodução</string>
@@ -377,7 +377,7 @@
     <string name="queue">Fila</string>
     <string name="rate_app">Avalie o aplicativo</string>
     <string name="rate_on_google_play_summary">Adorou este aplicativo? Informe-nos na Google Play Store como podemos melhorá-lo</string>
-    <string name="recent_albums">Álbuns recentes</string>
+    <string name="recent_albums">Recém-chegados à coleção</string>
     <string name="recent_artists">Artistas recentes</string>
     <string name="remove_action">Remover</string>
     <string name="remove_cover">Remover capa</string>
@@ -455,7 +455,7 @@
     <string name="speech_not_supported">Desculpe! O seu dispositivo não suporta entrada de voz</string>
     <string name="speech_prompt">Pesquisar sua biblioteca</string>
     <string name="stack">Pilha</string>
-    <string name="suggestion_songs">Sugestões</string>
+    <string name="suggestion_songs">Na capa</string>
     <string name="support_development">Apoiar o desenvolvimento</string>
     <string name="swipe_to_unlock">Deslize para desbloquear</string>
     <string name="synced_lyrics">Letras sincronizadas</string>
@@ -469,14 +469,14 @@
     <string name="tiny_card_style">Cartão pequeno</string>
     <string name="title_new_backup">Novo Backup</string>
     <string name="today">Hoje</string>
-    <string name="top_albums">Melhores álbuns</string>
+    <string name="top_albums">Os mais tocados da casa</string>
     <string name="top_artists">Melhores artistas</string>
     <string name="track_hint">"Música (2 para a música 2 ou 3004 para a música 4 do CD3)"</string>
     <string name="track_list">Número da música</string>
     <string name="translate">Traduzir</string>
     <string name="translate_community">Ajude-nos a traduzir o aplicativo para o seu idioma</string>
     <string name="twitter_page">Twitter </string>
-    <string name="twitter_page_summary">Compartilhe seu design com o Retro Music</string>
+    <string name="twitter_page_summary">Compartilhe seu design com o Lado B</string>
     <string name="unlabeled">Não rotulado</string>
     <string name="unplayable_file">Não foi possível reproduzir esta música.</string>
     <string name="up_next">A seguir</string>
@@ -505,4 +505,14 @@
     <string name="scan_complete">Escaneamento completo: %1$d itens encontrados.</string>
     <string name="pref_save_last_directory_summary">When switching to folder view, restore last used directory</string>
     <string name="pref_save_last_directory_title">Save Last Directory</string>
+    <string name="ladob_masthead_kicker">Batalha · Alagoas — edição do dia</string>
+    <string name="ladob_masthead_subtitle">Uma revista de música que toca. Tua biblioteca, tuas regras.</string>
+    <string name="ladob_about_title">Lado B</string>
+    <string name="ladob_about_credit">Feito por Daniel Tenório em Batalha, Alagoas</string>
+    <string name="ladob_about_manifesto">Um player pessoal e underground: editorial por fora, com a cor do álbum por dentro. Sem conta, sem anúncio, sem algoritmo empurrando playlist.</string>
+    <string name="ladob_about_attribution">A partir do Retro Music Player, código aberto GPLv3. Os avisos de copyright e a licença originais estão mantidos na íntegra.</string>
+    <string name="ladob_about_repo">Código-fonte do Lado B</string>
+    <string name="ladob_about_repo_summary">Fork do Daniel no GitHub — cada versão é compilada lá</string>
+    <string name="ladob_original_project">Projeto original</string>
+    <string name="ladob_original_project_summary">Retro Music Player, a base GPLv3 do Lado B</string>
 </resources>

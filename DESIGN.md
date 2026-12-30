@@ -1,0 +1,56 @@
+# Lado B — padrão visual
+
+Player pessoal do Daniel Tenório, a partir do Retro Music Player (GPLv3).
+Uma revista de música que toca: editorial e underground, bonito, sem cara de IA.
+A cor da interface nasce da capa do álbum que está tocando.
+
+## Paleta (única)
+
+| Papel | Cor | Uso |
+|---|---|---|
+| Preto profundo | `#0E0E0F` | fundo, tinta |
+| Papel | `#F2F0EB` | texto principal sobre preto |
+| Papel apagado | `#B9B4A8` | texto secundário sobre preto |
+| Âmbar | `#F4A623` | acento de marca: filetes, kickers, Play da logo |
+| Cor da capa | extraída da arte | tela Tocando e destaques do álbum atual |
+
+Nada de roxo por padrão. Nada de gradiente neon. A cor viva é da capa, não da marca.
+
+### Contraste (conferido, WCAG)
+
+- Papel `#F2F0EB` sobre preto `#0E0E0F`: **16,9:1** (AAA em qualquer tamanho)
+- Âmbar `#F4A623` sobre preto: **9,5:1** (AAA, inclusive no kicker de 13sp)
+- Papel apagado `#B9B4A8` sobre preto: **9,3:1** (AAA)
+- Preto sobre âmbar: **9,5:1** (texto em botão âmbar)
+
+## Tipografia editorial
+
+- **Barlow Condensed SemiBold** (OFL): masthead, títulos de seção, kickers, botões da home.
+  Caixa alta, `letterSpacing` 0,08–0,22 conforme o papel.
+- **Barlow Condensed Medium**: data/edição e subtítulos do masthead.
+- **Manrope**: corpo de texto e listas.
+- Escala: masthead 64sp · título da Sobre 56sp · seção 23sp · kicker 13sp · corpo 14–16sp.
+
+## Forma e espaçamento
+
+- Canto quase reto: raio de **4dp** em cards, banner e botões da home.
+  Card arredondado padrão (16–40dp) é cara de app genérico; impresso é reto.
+- Filete âmbar de 3dp sob o masthead; divisória fina de 1dp entre blocos editoriais.
+- Margem lateral de 16dp; respiro vertical em múltiplos de 4dp.
+- Botões de ação da home: contorno âmbar de 1dp, texto condensado em caixa alta.
+
+## Telas
+
+- **Início (capa da revista):** masthead “LADO B” com kicker “Batalha · Alagoas — edição
+  do dia”, data por extenso e número da edição; seções “Na capa”, “Recém-chegados à
+  coleção”, “Os mais tocados da casa”, “Virar o disco”.
+- **Tocando:** cartaz do álbum (tema Gradient), cor da tela vindo da capa.
+- **Sobre:** cabeçalho editorial, “Feito por Daniel Tenório em Batalha, Alagoas”,
+  manifesto curto e atribuição honesta ao Retro Music Player (GPLv3) abaixo.
+
+## Regras
+
+- Nome é **Lado B** em todo lugar visível: launcher, notificações, widgets, atalhos.
+  “Retro Music” só aparece na atribuição/licença.
+- Sem conta, sem anúncio, sem algoritmo. A biblioteca é do Daniel, no cartão dele.
+- Logo: “b” de sulcos concêntricos + Play âmbar, sem texto.

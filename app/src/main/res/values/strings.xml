@@ -215,7 +215,7 @@
     <string name="light_theme_name">Clearly White</string>
     <string name="listeners_label">Listeners</string>
     <string name="lyrics">Lyrics</string>
-    <string name="made_with_love">Made with ❤️ in India</string>
+    <string name="made_with_love">Made by Daniel Tenório in Batalha, Alagoas</string>
     <string name="material">Material</string>
     <string name="md3" translatable="false">MD3</string>
     <string name="md_error_label">Error</string>
@@ -228,7 +228,7 @@
     <string name="my_name">Name</string>
     <string name="my_top_tracks">Most played</string>
     <string name="never">Never</string>
-    <string name="new_music_mix">New Music Mix</string>
+    <string name="new_music_mix">Flip the record</string>
     <string name="new_playlist_title">New playlist</string>
     <string name="new_start_directory">%s is the new start directory.</string>
     <string name="next_song">Next Song</string>
@@ -268,7 +268,7 @@
     <string name="personalize_settings_summary">Customize your now playing and UI controls</string>
     <string name="pick_from_local_storage">Pick from local storage</string>
     <string name="pinterest_page">Pinterest</string>
-    <string name="pinterest_page_summary">Follow Pinterest page for Retro Music design inspiration</string>
+    <string name="pinterest_page_summary">Lado B design notes</string>
     <string name="plain">Plain</string>
     <string name="playback_pitch">Pitch</string>
     <string name="playback_settings">Playback Settings</string>
@@ -381,7 +381,7 @@
     <string name="queue">Playing Queue</string>
     <string name="rate_app">Rate the app</string>
     <string name="rate_on_google_play_summary">Love this app? Let us know in the Google Play Store how we can make it even better</string>
-    <string name="recent_albums">Recent albums</string>
+    <string name="recent_albums">New in the collection</string>
     <string name="recent_artists">Recent artists</string>
     <string name="remove_action">Remove</string>
     <string name="remove_cover">Remove cover</string>
@@ -459,7 +459,7 @@
     <string name="speech_not_supported">Sorry! Your device doesn\'t support speech input</string>
     <string name="speech_prompt">Search your library</string>
     <string name="stack">Stack</string>
-    <string name="suggestion_songs">Suggestions</string>
+    <string name="suggestion_songs">On the cover</string>
     <string name="support_development">Support development</string>
     <string name="swipe_to_unlock">Swipe to unlock</string>
     <string name="synced_lyrics">Synced lyrics</string>
@@ -473,14 +473,14 @@
     <string name="tiny_card_style">Tiny card</string>
     <string name="title_new_backup">New Backup</string>
     <string name="today">Today</string>
-    <string name="top_albums">Top albums</string>
+    <string name="top_albums">Most played at home</string>
     <string name="top_artists">Top artists</string>
     <string name="track_hint">"Track (2 for track 2 or 3004 for CD3 track 4)"</string>
     <string name="track_list">Track number</string>
     <string name="translate">Translate</string>
     <string name="translate_community">Help us translate the app to your language</string>
     <string name="twitter_page">Twitter</string>
-    <string name="twitter_page_summary">Share your design with Retro Music</string>
+    <string name="twitter_page_summary">Share your design with Lado B</string>
     <string name="unlabeled">Unlabeled</string>
     <string name="unplayable_file">Couldn\u2019t play this song.</string>
     <string name="up_next">Up next</string>
@@ -528,4 +528,14 @@
     <string name="try_retro_music_premium" translatable="false" />
     <string name="listing_files" translatable="false" />
 
+    <string name="ladob_masthead_kicker">Batalha · Alagoas — daily edition</string>
+    <string name="ladob_masthead_subtitle">A music magazine that plays. Your library, your rules.</string>
+    <string name="ladob_about_title">Lado B</string>
+    <string name="ladob_about_credit">Made by Daniel Tenório in Batalha, Alagoas</string>
+    <string name="ladob_about_manifesto">A personal, underground music player: editorial on the surface, album-coloured underneath. No account, no ads, no algorithm pushing playlists.</string>
+    <string name="ladob_about_attribution">Built from Retro Music Player, open source under GPLv3. Original copyright notices and licence are kept in full.</string>
+    <string name="ladob_about_repo">Lado B source code</string>
+    <string name="ladob_about_repo_summary">Daniel\'s fork on GitHub — every version is built there</string>
+    <string name="ladob_original_project">Original project</string>
+    <string name="ladob_original_project_summary">Retro Music Player, the GPLv3 base of Lado B</string>
 </resources>

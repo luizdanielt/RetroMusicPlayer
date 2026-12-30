@@ -91,6 +91,9 @@ class HomeFragment :
 
         loadProfile()
         setupTitle()
+        binding.mastheadDate.text = java.text.SimpleDateFormat(
+            "EEEE · d 'de' MMMM", java.util.Locale.getDefault()
+        ).format(java.util.Date()).uppercase(java.util.Locale.getDefault())
         colorButtons()
         postponeEnterTransition()
         view.doOnPreDraw { startPostponedEnterTransition() }

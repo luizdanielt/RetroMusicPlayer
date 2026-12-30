@@ -21,6 +21,10 @@
     android:orientation="vertical">
 
     <include
+        android:id="@+id/ladob_masthead"
+        layout="@layout/ladob_masthead" />
+
+    <include
         android:id="@+id/abs_playlists"
         layout="@layout/abs_playlists" />
 
