@@ -34,7 +34,6 @@ import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.activities.MainActivity
 import code.name.monkey.retromusic.databinding.FragmentCardPlayerPlaybackControlsBinding
 import code.name.monkey.retromusic.dialogs.SleepTimerDialog
-import code.name.monkey.retromusic.extensions.showBounceAnimation
 import code.name.monkey.retromusic.fragments.LibraryViewModel
 import code.name.monkey.retromusic.fragments.base.AbsPlayerControlsFragment
 import code.name.monkey.retromusic.fragments.base.goToLyrics
