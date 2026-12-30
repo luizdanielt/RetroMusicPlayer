@@ -1,0 +1,70 @@
+name: Lado B - gerar APK
+
+# Compila o APK do Lado B nos servidores do GitHub (bem mais memoria e CPU
+# do que o ambiente local) e deixa o arquivo pronto para baixar em
+# Actions > execucao > Artifacts.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, dev ]
+    paths-ignore:
+      - '**.md'
+      - 'fastlane/**'
+      - 'screenshots/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: APK (fdroid debug)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Baixar o codigo
+        uses: actions/checkout@v4
+
+      - name: Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: 21
+
+      - name: Gradle com cache
+        uses: gradle/actions/setup-gradle@v4
+
+      # A fonte editorial (Barlow Condensed, OFL) nao vai no repositorio
+      # porque o envio inicial so aceitava arquivos de texto; ela e baixada
+      # da fonte oficial do Google Fonts antes de compilar.
+      - name: Baixar fonte editorial
+        run: |
+          mkdir -p app/src/main/res/font
+          curl -fL -o app/src/main/res/font/barlow_condensed_medium.ttf \
+            https://github.com/google/fonts/raw/main/ofl/barlowcondensed/BarlowCondensed-Medium.ttf
+          curl -fL -o app/src/main/res/font/barlow_condensed_semibold.ttf \
+            https://github.com/google/fonts/raw/main/ofl/barlowcondensed/BarlowCondensed-SemiBold.ttf
+
+      - name: Compilar APK
+        run: ./gradlew :app:assembleFdroidDebug --stacktrace
+
+      - name: Guardar APK para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: lado-b-apk
+          path: app/build/outputs/apk/fdroid/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      # Publica o APK numa release publica para baixar direto pelo celular,
+      # sem precisar entrar na conta do GitHub.
+      - name: Publicar APK na release
+        if: github.ref == 'refs/heads/dev' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(ls app/build/outputs/apk/fdroid/debug/*.apk | head -1)
+          cp "$APK" Lado-B.apk
+          gh release view lado-b-v0.1 >/dev/null 2>&1 || \
+            gh release create lado-b-v0.1 --title "Lado B v0.1" \
+              --notes "Primeira versao do Lado B, player pessoal do Daniel a partir do Retro Music Player (GPLv3)."
+          gh release upload lado-b-v0.1 Lado-B.apk --clobber
