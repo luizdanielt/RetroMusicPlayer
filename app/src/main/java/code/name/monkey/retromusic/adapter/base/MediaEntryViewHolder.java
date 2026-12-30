@@ -74,9 +74,24 @@ public class MediaEntryViewHolder extends AbstractDraggableSwipeableItemViewHold
     @Nullable
     public TextView title;
 
+    /** Lado B: numero/codigo de catalogo sobre a capa (01, LB-042). */
+    @Nullable
+    public TextView catalogCode;
+
+    /** Lado B: contagem pequena sob o nome (faixas/albuns). */
+    @Nullable
+    public TextView countLabel;
+
+    /** Lado B: filete fino sob a contagem. */
+    @Nullable
+    public View catalogRule;
+
     public MediaEntryViewHolder(@NonNull View itemView) {
         super(itemView);
         title = itemView.findViewById(R.id.title);
+        catalogCode = itemView.findViewById(R.id.catalogCode);
+        countLabel = itemView.findViewById(R.id.countLabel);
+        catalogRule = itemView.findViewById(R.id.catalogRule);
         text = itemView.findViewById(R.id.text);
         text2 = itemView.findViewById(R.id.text2);
 

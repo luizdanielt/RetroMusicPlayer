@@ -20,6 +20,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
+import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.FragmentActivity
 import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.adapter.base.AbsMultiSelectAdapter
@@ -51,6 +52,10 @@ open class AlbumAdapter(
 
     init {
         this.setHasStableIds(true)
+    }
+
+    private val titleTypeface by lazy {
+        ResourcesCompat.getFont(activity, R.font.barlow_condensed_semibold)
     }
 
     fun swapDataSet(dataSet: List<Album>) {
@@ -85,8 +90,26 @@ open class AlbumAdapter(
         val album = dataSet[position]
         val isChecked = isChecked(album)
         holder.itemView.isActivated = isChecked
-        holder.title?.text = getAlbumTitle(album)
+        // Lado B (catalogo numerado): titulo em Barlow caixa alta, codigo
+        // LB- na capa e contagem de faixas pequena com filete.
+        holder.title?.apply {
+            text = getAlbumTitle(album)
+            typeface = titleTypeface
+            isAllCaps = true
+            letterSpacing = 0.04f
+        }
         holder.text?.text = getAlbumText(album)
+        holder.catalogCode?.apply {
+            isVisible = true
+            text = activity.getString(R.string.ladob_catalog_code, position + 1)
+        }
+        holder.countLabel?.apply {
+            isVisible = true
+            isAllCaps = true
+            letterSpacing = 0.08f
+            text = activity.getString(R.string.ladob_album_track_count, album.songCount)
+        }
+        holder.catalogRule?.isVisible = true
         // Check if imageContainer exists so we can have a smooth transition without
         // CardView clipping, if it doesn't exist in current layout set transition name to image instead.
         if (holder.imageContainer != null) {
@@ -101,6 +124,7 @@ open class AlbumAdapter(
         if (holder.paletteColorContainer != null) {
             holder.title?.setTextColor(color.primaryTextColor)
             holder.text?.setTextColor(color.secondaryTextColor)
+            holder.countLabel?.setTextColor(color.secondaryTextColor)
             holder.paletteColorContainer?.setBackgroundColor(color.backgroundColor)
         }
         holder.mask?.backgroundTintList = ColorStateList.valueOf(color.primaryTextColor)

@@ -16,7 +16,8 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:scaleType="centerCrop"
-        app:cardCornerRadius="@dimen/m3_card_corner_radius"
+        app:cardCornerRadius="0dp"
+        app:cardElevation="0dp"
         app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -31,6 +32,27 @@
             tools:srcCompat="@tools:sample/backgrounds/scenic" />
 
     </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/catalogCode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:background="@color/ladob_catalog_scrim"
+        android:fontFamily="@font/barlow_condensed_semibold"
+        android:letterSpacing="0.06"
+        android:paddingStart="6dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="2dp"
+        android:textColor="@color/ladob_amber"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:fontFamily="@font/barlow_condensed_semibold"
+        app:layout_constraintStart_toStartOf="@id/imageContainer"
+        app:layout_constraintTop_toTopOf="@id/imageContainer" />
+
 
     <LinearLayout
         android:id="@+id/titleContainer"
@@ -59,6 +81,25 @@
             android:paddingTop="4dp"
             android:singleLine="true"
             tools:text="@tools:sample/full_names" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/countLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/catalogRule"
+            android:layout_width="36dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="@color/ladob_offwhite_dim"
+            android:visibility="gone" />
     </LinearLayout>
 
     <androidx.appcompat.widget.AppCompatImageView

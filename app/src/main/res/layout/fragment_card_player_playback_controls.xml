@@ -12,7 +12,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/progress_container_height"
-        android:background="@color/twenty_percent_black_overlay">
+        android:background="@color/ladob_surface">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/songCurrentProgress"
@@ -22,7 +22,7 @@
             android:paddingStart="8dp"
             android:paddingEnd="0dp"
             android:singleLine="true"
-            android:textColor="?colorOnSecondary"
+            android:textColor="@color/ladob_offwhite_dim"
             android:textSize="12sp"
             tools:text="@tools:sample/date/hhmmss" />
 
@@ -40,7 +40,7 @@
             android:gravity="center_vertical|end"
             android:paddingRight="8dp"
             android:singleLine="true"
-            android:textColor="?colorOnSecondary"
+            android:textColor="@color/ladob_offwhite_dim"
             android:textSize="12sp"
             tools:ignore="RtlHardcoded,RtlSymmetry"
             tools:text="@tools:sample/date/hhmmss" />
@@ -100,8 +100,12 @@
                 android:marqueeRepeatLimit="marquee_forever"
                 android:scrollHorizontally="true"
                 android:singleLine="true"
-                android:textAppearance="@style/TextViewHeadline6"
-                android:textStyle="bold"
+                android:fontFamily="@font/barlow_condensed_semibold"
+                android:letterSpacing="0.03"
+                android:textAllCaps="true"
+                android:textColor="@color/ladob_offwhite"
+                android:textSize="26sp"
+                app:fontFamily="@font/barlow_condensed_semibold"
                 tools:text="@tools:sample/lorem/random" />
 
             <com.google.android.material.textview.MaterialTextView
@@ -114,8 +118,13 @@
                 android:freezesText="true"
                 android:marqueeRepeatLimit="marquee_forever"
                 android:scrollHorizontally="true"
+                android:fontFamily="@font/barlow_condensed_semibold"
+                android:letterSpacing="0.08"
                 android:singleLine="true"
-                android:textStyle="bold"
+                android:textAllCaps="true"
+                android:textColor="@color/ladob_amber"
+                android:textSize="17sp"
+                app:fontFamily="@font/barlow_condensed_semibold"
                 tools:text="@tools:sample/lorem/random" />
 
             <com.google.android.material.textview.MaterialTextView
@@ -126,6 +135,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:paddingTop="4dp"
+                android:textColor="@color/ladob_offwhite_dim"
                 android:textSize="12sp"
                 tools:text="@tools:sample/lorem/random" />
         </LinearLayout>

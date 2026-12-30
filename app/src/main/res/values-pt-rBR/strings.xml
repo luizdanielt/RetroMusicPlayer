@@ -522,4 +522,31 @@
     <string name="ladob_index_top_played">03 — Mais tocadas</string>
     <string name="ladob_index_shuffle">04 — Aleatório</string>
     <string name="ladob_lyrics_loading">Buscando letra sincronizada…</string>
+
+    <!-- Lado B: sincronizacao Wi-Fi LAN com o PC -->
+    <string name="sync_title">Sincronizar com o PC</string>
+    <string name="sync_summary">Trazer músicas do computador pelo Wi-Fi</string>
+    <string name="sync_kicker">Rede local · sem conta</string>
+    <string name="sync_intro">Celular e computador no mesmo Wi-Fi. Abra o programa de sincronização no PC, copie o endereço e o código de 6 dígitos que ele mostra e cole aqui. Nada é apagado do celular, nunca.</string>
+    <string name="sync_address_label">Endereço do PC</string>
+    <string name="sync_address_hint">192.168.0.10:8765</string>
+    <string name="sync_code_label">Código de pareamento</string>
+    <string name="sync_code_hint">000000</string>
+    <string name="sync_folder_label">Pasta de destino</string>
+    <string name="sync_folder_none">Nenhuma pasta escolhida ainda</string>
+    <string name="sync_folder_help">Escolha onde as músicas vão ficar neste celular — por exemplo, crie ou escolha uma pasta LadoB dentro de Music. O app só grava dentro da pasta que você escolher.</string>
+    <string name="sync_choose_folder">Escolher pasta de destino</string>
+    <string name="sync_now">Sincronizar agora</string>
+    <string name="sync_listing">Pedindo a lista de arquivos ao PC…</string>
+    <string name="sync_progress">%1$d%% — %2$s</string>
+    <string name="sync_done">%1$d novas, %2$d já estavam, %3$d erros</string>
+    <string name="sync_error_address">Digite o endereço do PC, tipo 192.168.0.10:8765.</string>
+    <string name="sync_error_code">O código de pareamento tem 6 dígitos.</string>
+    <string name="sync_error_folder">Escolha primeiro a pasta de destino.</string>
+    <string name="sync_error_connect">Não consegui falar com o PC. Confira o endereço, o código e se os dois estão no mesmo Wi-Fi. (%1$s)</string>
+    <string name="ladob_catalog_code">LB-%1$03d</string>
+    <string name="ladob_artist_number">%1$02d</string>
+    <string name="ladob_artist_counts">%1$d faixas · %2$d álbuns</string>
+    <string name="ladob_album_track_count">%1$d faixas</string>
 </resources>
+

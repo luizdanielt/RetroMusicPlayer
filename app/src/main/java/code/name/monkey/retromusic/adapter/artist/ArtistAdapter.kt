@@ -22,6 +22,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
+import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.FragmentActivity
 import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.adapter.base.AbsMultiSelectAdapter
@@ -52,6 +53,10 @@ class ArtistAdapter(
     PopupTextProvider {
 
     var albumArtistsOnly = false
+
+    private val titleTypeface by lazy {
+        ResourcesCompat.getFont(activity, R.font.barlow_condensed_semibold)
+    }
 
     init {
         this.setHasStableIds(true)
@@ -86,8 +91,30 @@ class ArtistAdapter(
         val artist = dataSet[position]
         val isChecked = isChecked(artist)
         holder.itemView.isActivated = isChecked
-        holder.title?.text = artist.name
+        // Lado B (catalogo numerado): nome em Barlow caixa alta, numero
+        // ambar no canto da foto e contagem pequena com filete.
+        holder.title?.apply {
+            text = artist.name
+            typeface = titleTypeface
+            isAllCaps = true
+            letterSpacing = 0.04f
+        }
         holder.text?.hide()
+        holder.catalogCode?.apply {
+            isVisible = true
+            text = activity.getString(R.string.ladob_artist_number, position + 1)
+        }
+        holder.countLabel?.apply {
+            isVisible = true
+            isAllCaps = true
+            letterSpacing = 0.08f
+            text = activity.getString(
+                R.string.ladob_artist_counts,
+                artist.songCount,
+                artist.albumCount
+            )
+        }
+        holder.catalogRule?.isVisible = true
         val transitionName =
             if (albumArtistsOnly) artist.name else artist.id.toString()
         if (holder.imageContainer != null) {
@@ -103,6 +130,7 @@ class ArtistAdapter(
         if (holder.paletteColorContainer != null) {
             holder.paletteColorContainer?.setBackgroundColor(processor.backgroundColor)
             holder.title?.setTextColor(processor.primaryTextColor)
+            holder.countLabel?.setTextColor(processor.secondaryTextColor)
         }
         holder.imageContainerCard?.setCardBackgroundColor(processor.backgroundColor)
     }

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Lado B: catalogo numerado - foto quadrada, numero ambar no canto,
+     nome em Barlow caixa alta, contagem pequena e filete. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -6,30 +8,81 @@
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
     android:background="?attr/rectSelector"
-    android:orientation="vertical">
+    android:minHeight="48dp">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/image"
         android:layout_width="156dp"
         android:layout_height="156dp"
         android:background="@android:color/transparent"
+        android:scaleType="centerCrop"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.LadoB.Square"
         tools:src="@tools:sample/avatars" />
 
     <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/title"
-        android:layout_width="match_parent"
+        android:id="@+id/catalogCode"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:background="@color/ladob_catalog_scrim"
+        android:fontFamily="@font/barlow_condensed_semibold"
+        android:letterSpacing="0.06"
+        android:paddingStart="6dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="2dp"
+        android:textColor="@color/ladob_amber"
+        android:textSize="17sp"
+        android:visibility="gone"
+        app:fontFamily="@font/barlow_condensed_semibold"
+        app:layout_constraintStart_toStartOf="@id/image"
+        app:layout_constraintTop_toTopOf="@id/image" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
         android:ellipsize="end"
-        android:gravity="center"
+        android:fontFamily="@font/barlow_condensed_semibold"
+        android:gravity="start"
         android:maxLines="2"
-        android:paddingTop="12dp"
-        android:textAppearance="@style/TextViewBody1"
+        android:textAllCaps="true"
         android:textColor="?android:attr/textColorPrimary"
+        android:textSize="21sp"
+        app:fontFamily="@font/barlow_condensed_semibold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/image"
         tools:text="@tools:sample/full_names" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/countLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="12sp"
+        android:visibility="gone"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title" />
+
+    <View
+        android:id="@+id/catalogRule"
+        android:layout_width="36dp"
+        android:layout_height="1dp"
+        android:background="@color/ladob_offwhite_dim"
+        android:visibility="gone"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/countLabel" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

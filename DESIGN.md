@@ -137,3 +137,30 @@ pra direita; a RecyclerView da seção fecha com
 `layout_constraintBottom_toBottomOf=parent` pra não deixar buraco preto.
 Barlow Condensed também é aplicada via `ResourcesCompat.getFont` no
 masthead e nos títulos, não só no XML.
+
+## v0.8 — letra direta, sincronização, catálogo, cartão (30/12/2026)
+
+- Letra direta: toque na capa (player expandido) abre a tela de letras
+  sincronizadas sem diálogo intermediário. "Nenhuma letra encontrada" só
+  após a busca LRCLIB falhar e não haver letra local/embutida.
+- Sincronização PC→celular pelos dois jeitos, regras do Daniel: só
+  novos/alterados, progresso com porcentagem, nunca apagar do celular,
+  sem conta. Wi-Fi: servidor HTTP na LAN no programa Biblioteca Musical
+  (porta 8765, header `X-LadoB-Code` com código de 6 dígitos,
+  `GET /api/list` com path/size/mtime/sha256, `GET /api/file?path=`);
+  app grava via SAF na pasta escolhida (ex.: Music/LadoB), pula quem já
+  existe com mesmo tamanho, confere sha256 do download. Cabo: o programa
+  do PC detecta aparelho/cartão montado (incl. MTP) e copia só novos
+  para `Musicas/`, via arquivo `.parcial` + rename. HTTP puro só na rede
+  de casa, servidor ligado só durante a sincronização.
+- Artistas/álbuns = catálogo numerado (Opção A aprovada em imagem):
+  número âmbar no canto da foto do artista, código `LB-` no canto da
+  capa do álbum, nome/título Barlow Condensed caixa alta, contagem
+  pequena, filete fino, capa quadrada canto reto, sem card/sombra.
+  Home + abas Artistas/Álbuns (grades). Modo lista ficou como estava.
+- Estilo cartão oficial e travado: `NowPlayingScreen.Card` +
+  `AlbumCoverStyle.Full` forçados na leitura da preferência; seletores
+  de estilo removidos das configurações. Cartão preto canto reto com
+  filete âmbar, capa quadrada, título papel e artista âmbar em Barlow
+  caixa alta, cor da capa nos controles. Outros estilos viram código
+  morto atrás da trava.

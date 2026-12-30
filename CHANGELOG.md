@@ -1,5 +1,26 @@
 # Histórico de versões do Lado B
 
+## 0.8.0 — 30/12/2026
+
+- **Letra direta**: tocar na capa com o player expandido abre a letra
+  sincronizada direto, sem a caixinha "não encontrada" antes da busca.
+  "Nenhuma letra encontrada" só aparece depois de buscar e não achar.
+- **Sincronização com o PC**: tela "Sincronizar com o PC" nas
+  configurações. Pelo Wi-Fi de casa, o programa Biblioteca Musical no PC
+  serve a biblioteca na rede local com código de pareamento; o app baixa
+  só o que é novo ou mudou, com porcentagem, e nunca apaga nada do
+  celular. Pelo cabo, o programa do PC copia só os novos para a pasta
+  Musicas do aparelho/cartão, também com porcentagem e sem apagar nada.
+- **Artistas e álbuns como catálogo**: número âmbar no canto da foto do
+  artista, código LB- na capa do álbum, nomes em Barlow Condensed caixa
+  alta, contagem de faixas/álbuns, filetes finos, capas quadradas de
+  canto reto — na home e nas abas Artistas/Álbuns. Fora o visual
+  genérico de card arredondado.
+- **Estilo cartão oficial**: a tela Tocando Agora fica travada na versão
+  cartão, com acabamento Lado B. O seletor de estilos saiu das
+  configurações — mexer ali não mudava nada mesmo, desde o Retro
+  original. Quem tinha outro estilo salvo cai no cartão.
+
 ## 0.7.0 — 30/12/2026
 
 Correção da regressão que eu vi no print da 0.6:

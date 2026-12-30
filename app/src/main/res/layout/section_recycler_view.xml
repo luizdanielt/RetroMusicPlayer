@@ -39,10 +39,14 @@
             android:textStyle="bold"
             tools:text="@tools:sample/full_names" />
 
-        <Space
+        <View
             android:layout_width="0dp"
             android:layout_height="1dp"
-            android:layout_weight="1" />
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:background="@color/ladob_offwhite_dim" />
 
         <code.name.monkey.retromusic.views.AccentIcon
             android:id="@+id/arrow"

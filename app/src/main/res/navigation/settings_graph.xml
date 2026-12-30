@@ -75,6 +75,15 @@
             app:launchSingleTop="true"
             app:popEnterAnim="@anim/retro_fragment_close_enter"
             app:popExitAnim="@anim/retro_fragment_close_exit" />
+
+        <action
+            android:id="@+id/action_mainSettingsFragment_to_syncFragment"
+            app:destination="@id/syncFragment"
+            app:enterAnim="@anim/retro_fragment_open_enter"
+            app:exitAnim="@anim/retro_fragment_open_exit"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/retro_fragment_close_enter"
+            app:popExitAnim="@anim/retro_fragment_close_exit" />
     </fragment>
 
     <fragment
@@ -116,5 +125,11 @@
         android:id="@+id/backup_fragment"
         android:name="code.name.monkey.retromusic.fragments.backup.BackupFragment"
         android:label="About" />
+
+    <fragment
+        android:id="@+id/syncFragment"
+        android:name="code.name.monkey.retromusic.fragments.sync.SyncFragment"
+        android:label="@string/sync_title"
+        tools:layout="@layout/fragment_sync" />
 
 </navigation>

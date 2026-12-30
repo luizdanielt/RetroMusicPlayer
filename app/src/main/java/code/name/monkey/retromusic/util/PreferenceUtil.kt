@@ -15,7 +15,6 @@ import code.name.monkey.retromusic.ADAPTIVE_COLOR_APP
 import code.name.monkey.retromusic.ALBUM_ARTISTS_ONLY
 import code.name.monkey.retromusic.ALBUM_ART_ON_LOCK_SCREEN
 import code.name.monkey.retromusic.ALBUM_COVER_STYLE
-import code.name.monkey.retromusic.ALBUM_COVER_TRANSFORM
 import code.name.monkey.retromusic.ALBUM_DETAIL_SONG_SORT_ORDER
 import code.name.monkey.retromusic.ALBUM_GRID_SIZE
 import code.name.monkey.retromusic.ALBUM_GRID_SIZE_LAND
@@ -36,7 +35,6 @@ import code.name.monkey.retromusic.App
 import code.name.monkey.retromusic.BLACK_THEME
 import code.name.monkey.retromusic.BLUETOOTH_PLAYBACK
 import code.name.monkey.retromusic.BLURRED_ALBUM_ART
-import code.name.monkey.retromusic.CAROUSEL_EFFECT
 import code.name.monkey.retromusic.CIRCLE_PLAY_BUTTON
 import code.name.monkey.retromusic.COLORED_APP_SHORTCUTS
 import code.name.monkey.retromusic.CROSS_FADE_DURATION
@@ -119,13 +117,7 @@ import code.name.monkey.retromusic.helper.SortOrder.GenreSortOrder
 import code.name.monkey.retromusic.helper.SortOrder.PlaylistSortOrder
 import code.name.monkey.retromusic.helper.SortOrder.SongSortOrder
 import code.name.monkey.retromusic.model.CategoryInfo
-import code.name.monkey.retromusic.transform.CascadingPageTransformer
-import code.name.monkey.retromusic.transform.DepthTransformation
-import code.name.monkey.retromusic.transform.HingeTransformation
-import code.name.monkey.retromusic.transform.HorizontalFlipTransformation
 import code.name.monkey.retromusic.transform.NormalPageTransformer
-import code.name.monkey.retromusic.transform.VerticalFlipTransformation
-import code.name.monkey.retromusic.transform.VerticalStackTransformer
 import code.name.monkey.retromusic.util.theme.ThemeMode
 import code.name.monkey.retromusic.views.TopAppBarLayout
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -400,10 +392,9 @@ object PreferenceUtil {
 
     val blurAmount get() = sharedPreferences.getInt(NEW_BLUR_AMOUNT, 25)
 
+    // Lado B: sem personalizacao do reprodutor; carrossel desligado.
     val isCarouselEffect
-        get() = sharedPreferences.getBoolean(
-            CAROUSEL_EFFECT, false
-        )
+        get() = false
 
     var isColoredAppShortcuts
         get() = sharedPreferences.getBoolean(
@@ -659,52 +650,24 @@ object PreferenceUtil {
             putInt(PLAYLIST_GRID_SIZE, value)
         }
 
+    // Lado B: o Tocando Agora oficial e o CARTAO (NowPlayingScreen.Card,
+    // CardFragment), com a capa Full que e o par dele. A leitura ignora
+    // qualquer estilo salvo de versoes anteriores e o seletor saiu das
+    // configuracoes: nao ha como mudar.
     var albumCoverStyle: AlbumCoverStyle
-        get() {
-            val id: Int = sharedPreferences.getInt(ALBUM_COVER_STYLE, AlbumCoverStyle.Full.id)
-            for (albumCoverStyle in AlbumCoverStyle.values()) {
-                if (albumCoverStyle.id == id) {
-                    return albumCoverStyle
-                }
-            }
-            return AlbumCoverStyle.Card
-        }
-        set(value) = sharedPreferences.edit { putInt(ALBUM_COVER_STYLE, value.id) }
-
+        get() = AlbumCoverStyle.Full
+        set(value) = sharedPreferences.edit { putInt(ALBUM_COVER_STYLE, AlbumCoverStyle.Full.id) }
 
     var nowPlayingScreen: NowPlayingScreen
-        get() {
-            val id: Int = sharedPreferences.getInt(NOW_PLAYING_SCREEN_ID, NowPlayingScreen.Gradient.id)
-            for (nowPlayingScreen in NowPlayingScreen.values()) {
-                if (nowPlayingScreen.id == id) {
-                    return nowPlayingScreen
-                }
-            }
-            return NowPlayingScreen.Adaptive
-        }
+        get() = NowPlayingScreen.Card
         set(value) = sharedPreferences.edit {
-            putInt(NOW_PLAYING_SCREEN_ID, value.id)
-            // Also set a cover theme for that now playing
-            value.defaultCoverTheme?.let { coverTheme -> albumCoverStyle = coverTheme }
+            putInt(NOW_PLAYING_SCREEN_ID, NowPlayingScreen.Card.id)
+            putInt(ALBUM_COVER_STYLE, AlbumCoverStyle.Full.id)
         }
 
+    // Lado B: transicao da capa fixa, sem seletor.
     val albumCoverTransform: ViewPager.PageTransformer
-        get() {
-            val style = sharedPreferences.getStringOrDefault(
-                ALBUM_COVER_TRANSFORM,
-                "0"
-            ).toInt()
-            return when (style) {
-                0 -> NormalPageTransformer()
-                1 -> CascadingPageTransformer()
-                2 -> DepthTransformation()
-                3 -> HorizontalFlipTransformation()
-                4 -> VerticalFlipTransformation()
-                5 -> HingeTransformation()
-                6 -> VerticalStackTransformer()
-                else -> ViewPager.PageTransformer { _, _ -> }
-            }
-        }
+        get() = NormalPageTransformer()
 
     var startDirectory: File
         get() {

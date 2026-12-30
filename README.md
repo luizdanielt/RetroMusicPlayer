@@ -35,6 +35,17 @@ cartão, do meu jeito: tua biblioteca, tuas regras.
   reprodução e guarda em cache no aparelho para funcionar offline.
   Só vão para a rede o título, o artista, o álbum e a duração da faixa.
   Arquivo `.lrc` local e letra embutida na tag continuam tendo prioridade.
+- **Sincronização com o PC, pelos dois jeitos**: pelo Wi-Fi de casa
+  (o programa Biblioteca Musical no PC mostra um endereço e um código;
+  no app, Configurações → Sincronizar com o PC, escolhe a pasta de
+  destino uma vez e toca em sincronizar) e pelo cabo USB (o programa do
+  PC detecta o celular/cartão montado e copia para a pasta Musicas).
+  Nos dois: só músicas novas ou alteradas, progresso com porcentagem e
+  nada é apagado do celular, nunca. Sem conta, só na rede local.
+- Artistas e álbuns como catálogo de loja de disco: número no canto da
+  foto, código LB- na capa, nomes condensados em caixa alta.
+- A tela Tocando Agora é a versão cartão, oficial e sem seletor de
+  estilo — é a cara do Lado B e pronto.
 - Instala ao lado do Retro original, sem brigar com ele
   (pacote `br.daniel.ladob`).
 

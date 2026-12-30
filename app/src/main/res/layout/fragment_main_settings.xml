@@ -70,6 +70,15 @@
             app:settingListItemTitle="@string/others" />
 
         <code.name.monkey.retromusic.views.SettingListItemView
+            android:id="@+id/syncSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:settingListItemIcon="@drawable/ic_sync"
+            app:settingListItemIconColor="@color/ladob_amber"
+            app:settingListItemText="@string/sync_summary"
+            app:settingListItemTitle="@string/sync_title" />
+
+        <code.name.monkey.retromusic.views.SettingListItemView
             android:id="@+id/backup_restore_settings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

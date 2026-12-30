@@ -10,7 +10,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?attr/colorSurface" />
+        android:background="@color/ladob_black" />
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/playerAlbumCoverFragment"
@@ -59,7 +59,11 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:layout_margin="8dp"
-        app:cardCornerRadius="8dp">
+        app:cardBackgroundColor="@color/ladob_black"
+        app:cardCornerRadius="0dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/ladob_amber"
+        app:strokeWidth="1dp">
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/playbackControlsFragment"
