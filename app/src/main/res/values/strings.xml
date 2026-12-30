@@ -68,7 +68,7 @@
         <item quantity="other">Albums</item>
     </plurals>
     <string name="always">Always</string>
-    <string name="app_share">Lado B, Daniel's own music player: https://github.com/luizdanielt/RetroMusicPlayer/releases</string>
+    <string name="app_share">Lado B, Daniel\'s own music player: https://github.com/luizdanielt/RetroMusicPlayer/releases</string>
     <string name="app_shortcut_shuffle_all_short">Shuffle</string>
     <string name="app_shortcut_top_tracks_short">Top Tracks</string>
     <string name="app_widget_big_name">Full Image</string>
