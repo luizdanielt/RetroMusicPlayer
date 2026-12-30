@@ -15,17 +15,13 @@
 package code.name.monkey.retromusic.extensions
 
 import android.content.Context
-import android.content.res.Configuration
 import android.graphics.drawable.Drawable
-import android.os.PowerManager
 import android.widget.Toast
 import androidx.annotation.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.core.content.getSystemService
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.NavHostFragment
-import code.name.monkey.retromusic.util.PreferenceUtil
 import com.google.android.material.appbar.MaterialToolbar
 
 fun Fragment.getIntRes(@IntegerRes int: Int): Int {
@@ -34,17 +30,6 @@ fun Fragment.getIntRes(@IntegerRes int: Int): Int {
 
 fun Context.getIntRes(@IntegerRes int: Int): Int {
     return resources.getInteger(int)
-}
-
-val Context.generalThemeValue
-    get() = PreferenceUtil.getGeneralThemeValue(isSystemDarkModeEnabled())
-
-fun Context.isSystemDarkModeEnabled(): Boolean {
-    val isBatterySaverEnabled =
-        (getSystemService<PowerManager>())?.isPowerSaveMode ?: false
-    val isDarkModeEnabled =
-        (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-    return isBatterySaverEnabled or isDarkModeEnabled
 }
 
 @Suppress("DEPRECATION")

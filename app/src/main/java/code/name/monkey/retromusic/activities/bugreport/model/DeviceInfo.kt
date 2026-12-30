@@ -7,9 +7,6 @@ import android.os.Build
 import androidx.annotation.IntRange
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.pm.PackageInfoCompat
-import code.name.monkey.retromusic.util.PreferenceUtil
-import code.name.monkey.retromusic.util.PreferenceUtil.isAdaptiveColor
-import code.name.monkey.retromusic.util.PreferenceUtil.nowPlayingScreen
 import java.util.*
 
 class DeviceInfo(context: Context) {
@@ -103,9 +100,9 @@ class DeviceInfo(context: Context) {
             versionCode = -1
             versionName = null
         }
-        baseTheme = PreferenceUtil.baseTheme
-        nowPlayingTheme = context.getString(nowPlayingScreen.titleRes)
-        isAdaptive = isAdaptiveColor
+        baseTheme = "black (Lado B)"
+        nowPlayingTheme = "card (Lado B)"
+        isAdaptive = false
         selectedLang = AppCompatDelegate.getApplicationLocales().toLanguageTags()
     }
 }

@@ -15,7 +15,6 @@
 package code.name.monkey.retromusic.fragments.settings
 
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -27,7 +26,6 @@ import androidx.preference.PreferenceManager
 import code.name.monkey.appthemehelper.common.prefs.supportv7.ATEPreferenceFragmentCompat
 import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.extensions.dip
-import code.name.monkey.retromusic.extensions.showToast
 import code.name.monkey.retromusic.preferences.*
 import dev.chrisbanes.insetter.applyInsetter
 
@@ -77,18 +75,6 @@ abstract class AbsSettingsFragment : ATEPreferenceFragmentCompat() {
 
     override fun onDisplayPreferenceDialog(preference: Preference) {
         when (preference) {
-            is LibraryPreference -> {
-                val fragment = LibraryPreferenceDialog.newInstance()
-                fragment.show(childFragmentManager, preference.key)
-            }
-            is NowPlayingScreenPreference -> {
-                val fragment = NowPlayingScreenPreferenceDialog.newInstance()
-                fragment.show(childFragmentManager, preference.key)
-            }
-            is AlbumCoverStylePreference -> {
-                val fragment = AlbumCoverStylePreferenceDialog.newInstance()
-                fragment.show(childFragmentManager, preference.key)
-            }
             is BlacklistPreference -> {
                 val fragment = BlacklistPreferenceDialog.newInstance()
                 fragment.show(childFragmentManager, preference.key)

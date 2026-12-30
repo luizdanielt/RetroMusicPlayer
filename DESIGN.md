@@ -190,3 +190,21 @@ Duas imagens aprovadas pelo Daniel viraram a referência literal:
 - Limites honestos: sem blur real da capa (gradiente da cor dominante),
   foto do artista não vira preto-e-branco sozinha, e título de 3 linhas
   em tela curta pode apertar os controles.
+
+## v0.10 — responsividade + limpeza (30/12/2026)
+
+- **Tipografia fluida:** masthead (um TextView só, LADO papel + B âmbar
+  via span), poster, índice, destaque e título do player usam
+  `autoSizeTextType=uniform` com piso/teto em dimens `ladob_*`;
+  qualificadores `values-sw600dp`, `values-land` e
+  `values-sw600dp-land` só onde a estrutura muda. Simulação com a
+  fonte Barlow real: masthead 128/144/168/238sp em 320/360/412/600dp,
+  poster sem partir palavra em nenhuma largura, fonte do sistema
+  1,3× encolhe sem quebrar.
+- **Correções:** poster empilhado em 3 linhas; destaque com constraint
+  de baixo (a altura da capa/bloco agora conta na rolagem).
+- **Estilo oficial sem volta:** configurações visuais herdadas
+  removidas da UI e forçadas na leitura (preto total, âmbar
+  `#F4A623`, sem Material You, fonte oficial, grade da home fixa);
+  17 estilos antigos de player e diálogos órfãos deletados — resta o
+  player oficial único. Áudio/equalizador/fade/headset intactos.

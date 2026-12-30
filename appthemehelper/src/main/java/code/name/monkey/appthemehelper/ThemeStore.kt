@@ -7,11 +7,8 @@ import androidx.annotation.*
 import androidx.annotation.IntRange
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import androidx.preference.PreferenceManager
-import code.name.monkey.appthemehelper.util.ATHUtil.isWindowBackgroundDark
 import code.name.monkey.appthemehelper.util.ATHUtil.resolveColor
 import code.name.monkey.appthemehelper.util.ColorUtil
-import code.name.monkey.appthemehelper.util.VersionUtils
 
 
 /**
@@ -230,23 +227,13 @@ private constructor(private val mContext: Context) : ThemeStorePrefKeys, ThemeSt
         @CheckResult
         @ColorInt
         fun accentColor(context: Context): Int {
-            // Set MD3 accent if MD3 is enabled or in-app accent otherwise
-            if (isMD3Enabled(context) && VersionUtils.hasS()) {
-                return ContextCompat.getColor(context, R.color.m3_accent_color)
-            }
-            val desaturatedColor = prefs(context).getBoolean("desaturated_color", false)
-            val color = if (isWallpaperAccentEnabled(context)) {
-                wallpaperColor(context, isWindowBackgroundDark(context))
-            } else {
-                prefs(context).getInt(
-                    ThemeStorePrefKeys.KEY_ACCENT_COLOR,
-                    resolveColor(context, androidx.appcompat.R.attr.colorAccent, Color.parseColor("#263238"))
-                )
-            }
-            return if (isWindowBackgroundDark(context) && desaturatedColor) ColorUtil.desaturateColor(
-                color,
-                0.4f
-            ) else color
+            // Lado B: destaque fixo no ambar oficial (gravado pelo App).
+            // Material You, cor do papel de parede e dessaturacao de
+            // versoes anteriores sao ignorados na leitura.
+            return prefs(context).getInt(
+                ThemeStorePrefKeys.KEY_ACCENT_COLOR,
+                resolveColor(context, androidx.appcompat.R.attr.colorAccent, Color.parseColor("#263238"))
+            )
         }
 
         @CheckResult
@@ -343,14 +330,8 @@ private constructor(private val mContext: Context) : ThemeStorePrefKeys, ThemeSt
             return true
         }
 
-        fun isMD3Enabled(context: Context): Boolean {
-            return PreferenceManager.getDefaultSharedPreferences(context)
-                .getBoolean(ThemeStorePrefKeys.KEY_MATERIAL_YOU, false)
-        }
-
-        private fun isWallpaperAccentEnabled(context: Context): Boolean {
-            return PreferenceManager.getDefaultSharedPreferences(context)
-                .getBoolean("wallpaper_accent", false)
-        }
+        // Lado B: Material You nunca entra, mesmo com a preferencia
+        // antiga material_you=true salva no aparelho.
+        fun isMD3Enabled(context: Context): Boolean = false
     }
 }

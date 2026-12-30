@@ -18,10 +18,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.view.isGone
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import code.name.monkey.appthemehelper.ThemeStore
 import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.databinding.FragmentMainSettingsBinding
 import code.name.monkey.retromusic.extensions.drawAboveSystemBarsWithPadding
@@ -35,7 +33,6 @@ class MainSettingsFragment : Fragment(), View.OnClickListener {
     override fun onClick(view: View) {
         findNavController().navigate(
             when (view.id) {
-                R.id.generalSettings -> R.id.action_mainSettingsFragment_to_themeSettingsFragment
                 R.id.audioSettings -> R.id.action_mainSettingsFragment_to_audioSettings
                 R.id.personalizeSettings -> R.id.action_mainSettingsFragment_to_personalizeSettingsFragment
                 R.id.imageSettings -> R.id.action_mainSettingsFragment_to_imageSettingFragment
@@ -44,7 +41,7 @@ class MainSettingsFragment : Fragment(), View.OnClickListener {
                 R.id.nowPlayingSettings -> R.id.action_mainSettingsFragment_to_nowPlayingSettingsFragment
                 R.id.backup_restore_settings -> R.id.action_mainSettingsFragment_to_backupFragment
                 R.id.syncSettings -> R.id.action_mainSettingsFragment_to_syncFragment
-                else -> R.id.action_mainSettingsFragment_to_themeSettingsFragment
+                else -> R.id.action_mainSettingsFragment_to_audioSettings
             }
         )
     }
@@ -61,7 +58,6 @@ class MainSettingsFragment : Fragment(), View.OnClickListener {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.generalSettings.setOnClickListener(this)
         binding.audioSettings.setOnClickListener(this)
         binding.nowPlayingSettings.setOnClickListener(this)
         binding.personalizeSettings.setOnClickListener(this)

@@ -22,8 +22,8 @@ android {
 
         // Lado B: fork pessoal do Retro Music Player (GPLv3), instala ao lado do original
         applicationId = "br.daniel.ladob"
-        versionCode = 9
-        versionName = "0.9.0-ladob"
+        versionCode = 10
+        versionName = "0.10.0-ladob"
 
         buildConfigField("String", "GOOGLE_PLAY_LICENSING_KEY", "\"${getProperty(getProperties("../public.properties"), "GOOGLE_PLAY_LICENSE_KEY")}\"")
     }

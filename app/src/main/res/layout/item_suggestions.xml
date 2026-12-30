@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lado B: destaque como capa de disco grande quadrada + bloco ambar. -->
+<!-- Lado B 0.10: destaque como capa de disco grande quadrada + bloco ambar.
+     Capa e bloco com constraint de baixo no pai: sem ela o wrap_content do
+     ConstraintLayout nao contava a altura do ratio 1:1 e o bloco
+     "Virar o disco" saia cortado na rolagem. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp"
+    android:paddingStart="@dimen/ladob_page_padding"
+    android:paddingEnd="@dimen/ladob_page_padding"
     android:paddingBottom="4dp">
 
     <com.google.android.material.textview.MaterialTextView
@@ -25,6 +28,7 @@
         android:fontFamily="@font/barlow_condensed_semibold"
         android:letterSpacing="0.08"
         android:textAllCaps="true"
+        android:maxLines="1"
         android:textSize="19sp"
         app:layout_constrainedWidth="true"
         app:layout_constraintStart_toStartOf="parent"
@@ -47,6 +51,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:cardCornerRadius="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintDimensionRatio="1,1"
         app:layout_constraintEnd_toStartOf="@id/card6"
         app:layout_constraintHorizontal_weight="1"
@@ -72,6 +77,7 @@
         app:cardBackgroundColor="@color/ladob_amber"
         app:cardCornerRadius="0dp"
         app:cardElevation="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintDimensionRatio="1,1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_weight="1"
@@ -82,15 +88,23 @@
             android:id="@+id/message"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:autoSizeMaxTextSize="@dimen/ladob_destaque_text_max"
+            android:autoSizeMinTextSize="22sp"
+            android:autoSizeStepGranularity="1sp"
             android:autoSizeTextType="uniform"
+            app:autoSizeMaxTextSize="@dimen/ladob_destaque_text_max"
+            app:autoSizeMinTextSize="22sp"
+            app:autoSizeStepGranularity="1sp"
+            app:autoSizeTextType="uniform"
             android:fontFamily="@font/barlow_condensed_semibold"
+            app:fontFamily="@font/barlow_condensed_semibold"
+            android:includeFontPadding="false"
+            android:lineSpacingMultiplier="0.95"
+            android:maxLines="3"
             android:padding="16dp"
             android:text="@string/new_music_mix"
             android:textColor="@color/ladob_black"
-            android:textSize="40sp"
-            app:autoSizeMaxTextSize="40sp"
-            app:autoSizeMinTextSize="24sp"
-            app:autoSizeStepGranularity="1sp" />
+            android:textSize="@dimen/ladob_destaque_text_max" />
     </com.google.android.material.card.MaterialCardView>
 
     <!-- Capas restantes do mix: ids mantidos, fora da vitrine -->

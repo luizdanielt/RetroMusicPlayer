@@ -6,22 +6,16 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.core.content.edit
 import androidx.core.content.getSystemService
-import androidx.core.content.res.use
 import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceManager
-import androidx.viewpager.widget.ViewPager
-import code.name.monkey.appthemehelper.util.VersionUtils
-import code.name.monkey.retromusic.ADAPTIVE_COLOR_APP
 import code.name.monkey.retromusic.ALBUM_ARTISTS_ONLY
 import code.name.monkey.retromusic.ALBUM_ART_ON_LOCK_SCREEN
-import code.name.monkey.retromusic.ALBUM_COVER_STYLE
 import code.name.monkey.retromusic.ALBUM_DETAIL_SONG_SORT_ORDER
 import code.name.monkey.retromusic.ALBUM_GRID_SIZE
 import code.name.monkey.retromusic.ALBUM_GRID_SIZE_LAND
 import code.name.monkey.retromusic.ALBUM_GRID_STYLE
 import code.name.monkey.retromusic.ALBUM_SONG_SORT_ORDER
 import code.name.monkey.retromusic.ALBUM_SORT_ORDER
-import code.name.monkey.retromusic.APPBAR_MODE
 import code.name.monkey.retromusic.ARTIST_ALBUM_SORT_ORDER
 import code.name.monkey.retromusic.ARTIST_DETAIL_SONG_SORT_ORDER
 import code.name.monkey.retromusic.ARTIST_GRID_SIZE
@@ -32,22 +26,11 @@ import code.name.monkey.retromusic.ARTIST_SORT_ORDER
 import code.name.monkey.retromusic.AUDIO_FADE_DURATION
 import code.name.monkey.retromusic.AUTO_DOWNLOAD_IMAGES_POLICY
 import code.name.monkey.retromusic.App
-import code.name.monkey.retromusic.BLACK_THEME
 import code.name.monkey.retromusic.BLUETOOTH_PLAYBACK
-import code.name.monkey.retromusic.BLURRED_ALBUM_ART
-import code.name.monkey.retromusic.CIRCLE_PLAY_BUTTON
-import code.name.monkey.retromusic.COLORED_APP_SHORTCUTS
 import code.name.monkey.retromusic.CROSS_FADE_DURATION
-import code.name.monkey.retromusic.CUSTOM_FONT
-import code.name.monkey.retromusic.DESATURATED_COLOR
 import code.name.monkey.retromusic.ENABLE_SEARCH_PLAYLIST
-import code.name.monkey.retromusic.EXPAND_NOW_PLAYING_PANEL
-import code.name.monkey.retromusic.EXTRA_SONG_INFO
 import code.name.monkey.retromusic.FILTER_SONG
-import code.name.monkey.retromusic.GENERAL_THEME
 import code.name.monkey.retromusic.GENRE_SORT_ORDER
-import code.name.monkey.retromusic.HOME_ALBUM_GRID_STYLE
-import code.name.monkey.retromusic.HOME_ARTIST_GRID_STYLE
 import code.name.monkey.retromusic.IGNORE_MEDIA_STORE_ARTWORK
 import code.name.monkey.retromusic.INITIALIZED_BLACKLIST
 import code.name.monkey.retromusic.KEEP_SCREEN_ON
@@ -57,16 +40,12 @@ import code.name.monkey.retromusic.LAST_CHANGELOG_VERSION
 import code.name.monkey.retromusic.LAST_DIRECTORY
 import code.name.monkey.retromusic.LAST_SLEEP_TIMER_VALUE
 import code.name.monkey.retromusic.LAST_USED_TAB
-import code.name.monkey.retromusic.LIBRARY_CATEGORIES
 import code.name.monkey.retromusic.LOCALE_AUTO_STORE_ENABLED
 import code.name.monkey.retromusic.LOCK_SCREEN
 import code.name.monkey.retromusic.LYRICS_OPTIONS
 import code.name.monkey.retromusic.LYRICS_TYPE
 import code.name.monkey.retromusic.MANAGE_AUDIO_FOCUS
-import code.name.monkey.retromusic.MATERIAL_YOU
-import code.name.monkey.retromusic.NEW_BLUR_AMOUNT
 import code.name.monkey.retromusic.NEXT_SLEEP_TIMER_ELAPSED_REALTIME
-import code.name.monkey.retromusic.NOW_PLAYING_SCREEN_ID
 import code.name.monkey.retromusic.PAUSE_HISTORY
 import code.name.monkey.retromusic.PAUSE_ON_ZERO_VOLUME
 import code.name.monkey.retromusic.PLAYBACK_PITCH
@@ -84,7 +63,6 @@ import code.name.monkey.retromusic.SCROLL_TO_PLAYING_SONG
 import code.name.monkey.retromusic.SHOW_LYRICS
 import code.name.monkey.retromusic.SHOW_WHEN_LOCKED
 import code.name.monkey.retromusic.SLEEP_TIMER_FINISH_SONG
-import code.name.monkey.retromusic.SNOWFALL
 import code.name.monkey.retromusic.SONG_GRID_SIZE
 import code.name.monkey.retromusic.SONG_GRID_SIZE_LAND
 import code.name.monkey.retromusic.SONG_GRID_STYLE
@@ -92,21 +70,12 @@ import code.name.monkey.retromusic.SONG_SORT_ORDER
 import code.name.monkey.retromusic.START_DIRECTORY
 import code.name.monkey.retromusic.SWIPE_ANYWHERE_NOW_PLAYING
 import code.name.monkey.retromusic.SWIPE_DOWN_DISMISS
-import code.name.monkey.retromusic.TAB_TEXT_MODE
-import code.name.monkey.retromusic.TOGGLE_ADD_CONTROLS
-import code.name.monkey.retromusic.TOGGLE_FULL_SCREEN
 import code.name.monkey.retromusic.TOGGLE_HEADSET
-import code.name.monkey.retromusic.TOGGLE_HOME_BANNER
-import code.name.monkey.retromusic.TOGGLE_SUGGESTIONS
-import code.name.monkey.retromusic.TOGGLE_VOLUME
 import code.name.monkey.retromusic.USER_NAME
-import code.name.monkey.retromusic.WALLPAPER_ACCENT
 import code.name.monkey.retromusic.WHITELIST_MUSIC
 import code.name.monkey.retromusic.extensions.getIntRes
 import code.name.monkey.retromusic.extensions.getStringOrDefault
-import code.name.monkey.retromusic.fragments.AlbumCoverStyle
 import code.name.monkey.retromusic.fragments.GridStyle
-import code.name.monkey.retromusic.fragments.NowPlayingScreen
 import code.name.monkey.retromusic.fragments.folder.FoldersFragment
 import code.name.monkey.retromusic.helper.SortOrder.AlbumSongSortOrder
 import code.name.monkey.retromusic.helper.SortOrder.AlbumSortOrder
@@ -117,13 +86,8 @@ import code.name.monkey.retromusic.helper.SortOrder.GenreSortOrder
 import code.name.monkey.retromusic.helper.SortOrder.PlaylistSortOrder
 import code.name.monkey.retromusic.helper.SortOrder.SongSortOrder
 import code.name.monkey.retromusic.model.CategoryInfo
-import code.name.monkey.retromusic.transform.NormalPageTransformer
-import code.name.monkey.retromusic.util.theme.ThemeMode
 import code.name.monkey.retromusic.views.TopAppBarLayout
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import com.google.gson.Gson
-import com.google.gson.JsonSyntaxException
-import com.google.gson.reflect.TypeToken
 import java.io.File
 
 
@@ -141,28 +105,10 @@ object PreferenceUtil {
         CategoryInfo(CategoryInfo.Category.Search, false)
     )
 
-    var libraryCategory: List<CategoryInfo>
-        get() {
-            val gson = Gson()
-            val collectionType = object : TypeToken<List<CategoryInfo>>() {}.type
-
-            val data = sharedPreferences.getStringOrDefault(
-                LIBRARY_CATEGORIES,
-                gson.toJson(defaultCategories, collectionType)
-            )
-            return try {
-                Gson().fromJson(data, collectionType)
-            } catch (e: JsonSyntaxException) {
-                e.printStackTrace()
-                return defaultCategories
-            }
-        }
-        set(value) {
-            val collectionType = object : TypeToken<List<CategoryInfo?>?>() {}.type
-            sharedPreferences.edit {
-                putString(LIBRARY_CATEGORIES, Gson().toJson(value, collectionType))
-            }
-        }
+    // Lado B: categorias da biblioteca fixas (sem seletor); qualquer
+    // lista salva de versoes anteriores e ignorada na leitura.
+    val libraryCategory: List<CategoryInfo>
+        get() = defaultCategories
 
     fun registerOnSharedPreferenceChangedListener(
         listener: OnSharedPreferenceChangeListener,
@@ -174,26 +120,8 @@ object PreferenceUtil {
     ) = sharedPreferences.unregisterOnSharedPreferenceChangeListener(changeListener)
 
 
-    val baseTheme get() = sharedPreferences.getStringOrDefault(GENERAL_THEME, "dark")
-
-    fun getGeneralThemeValue(isSystemDark: Boolean): ThemeMode {
-        val themeMode: String =
-            sharedPreferences.getStringOrDefault(GENERAL_THEME, "dark")
-        return if (isBlackMode && isSystemDark && themeMode != "light") {
-            ThemeMode.BLACK
-        } else {
-            if (isBlackMode && themeMode == "dark") {
-                ThemeMode.BLACK
-            } else {
-                when (themeMode) {
-                    "light" -> ThemeMode.LIGHT
-                    "dark" -> ThemeMode.DARK
-                    "auto" -> ThemeMode.AUTO
-                    else -> ThemeMode.AUTO
-                }
-            }
-        }
-    }
+    // Lado B: tema oficial unico e o preto total (ver ThemeManager);
+    // general_theme/black_theme salvos sao ignorados na leitura.
 
     var languageCode: String
         get() = sharedPreferences.getString(LANGUAGE_NAME, "auto") ?: "auto"
@@ -322,10 +250,9 @@ object PreferenceUtil {
             false
         )
 
+    // Lado B: sem controle de volume no reprodutor oficial.
     val isVolumeVisibilityMode
-        get() = sharedPreferences.getBoolean(
-            TOGGLE_VOLUME, false
-        )
+        get() = false
 
     var isInitializedBlacklist
         get() = sharedPreferences.getBoolean(
@@ -335,26 +262,17 @@ object PreferenceUtil {
             putBoolean(INITIALIZED_BLACKLIST, value)
         }
 
-    private val isBlackMode
-        get() = sharedPreferences.getBoolean(
-            BLACK_THEME, true
-        )
-
+    // Lado B: mini player oficial sem controles extras.
     val isExtraControls
-        get() = sharedPreferences.getBoolean(
-            TOGGLE_ADD_CONTROLS, false
-        )
+        get() = false
 
+    // Lado B: home oficial sem banner.
     val isHomeBanner
-        get() = sharedPreferences.getBoolean(
-            TOGGLE_HOME_BANNER, false
-        )
+        get() = false
 
     val isScreenOnEnabled get() = sharedPreferences.getBoolean(KEEP_SCREEN_ON, false)
 
     val isShowWhenLockedEnabled get() = sharedPreferences.getBoolean(SHOW_WHEN_LOCKED, false)
-
-    val isSongInfo get() = sharedPreferences.getBoolean(EXTRA_SONG_INFO, false)
 
     val isPauseOnZeroVolume get() = sharedPreferences.getBoolean(PAUSE_ON_ZERO_VOLUME, false)
 
@@ -366,7 +284,8 @@ object PreferenceUtil {
             putBoolean(SLEEP_TIMER_FINISH_SONG, value)
         }
 
-    val isExpandPanel get() = sharedPreferences.getBoolean(EXPAND_NOW_PLAYING_PANEL, false)
+    // Lado B: toque em widget/notificacao nao expande o painel.
+    val isExpandPanel get() = false
 
     val isHeadsetPlugged
         get() = sharedPreferences.getBoolean(
@@ -385,42 +304,25 @@ object PreferenceUtil {
 
     val isSpeakerDisabled get() = sharedPreferences.getBoolean("disable_speaker", false)
 
+    // Lado B: capa da tela de bloqueio sem desfoque.
     val isBlurredAlbumArt
-        get() = sharedPreferences.getBoolean(
-            BLURRED_ALBUM_ART, false
-        ) && !VersionUtils.hasR()
-
-    val blurAmount get() = sharedPreferences.getInt(NEW_BLUR_AMOUNT, 25)
-
-    // Lado B: sem personalizacao do reprodutor; carrossel desligado.
-    val isCarouselEffect
         get() = false
 
-    var isColoredAppShortcuts
-        get() = sharedPreferences.getBoolean(
-            COLORED_APP_SHORTCUTS, true
-        )
-        set(value) = sharedPreferences.edit {
-            putBoolean(COLORED_APP_SHORTCUTS, value)
-        }
+    // Lado B: atalhos sempre na cor oficial (ambar sobre preto).
+    val isColoredAppShortcuts
+        get() = true
 
-    var isDesaturatedColor
-        get() = sharedPreferences.getBoolean(
-            DESATURATED_COLOR, false
-        )
-        set(value) = sharedPreferences.edit {
-            putBoolean(DESATURATED_COLOR, value)
-        }
+    // Lado B: cor de destaque nunca dessaturada.
+    val isDesaturatedColor
+        get() = false
 
+    // Lado B: sem cor adaptativa herdada; a cor nasce da capa so no player.
     val isAdaptiveColor
-        get() = sharedPreferences.getBoolean(
-            ADAPTIVE_COLOR_APP, false
-        )
+        get() = false
 
+    // Lado B: sem tela cheia configuravel.
     val isFullScreenMode
-        get() = sharedPreferences.getBoolean(
-            TOGGLE_FULL_SCREEN, false
-        )
+        get() = false
 
     val isAudioFocusEnabled
         get() = sharedPreferences.getBoolean(
@@ -521,55 +423,17 @@ object PreferenceUtil {
             putInt(NEXT_SLEEP_TIMER_ELAPSED_REALTIME, value)
         }
 
-    fun themeResFromPrefValue(themePrefValue: String): Int {
-        return when (themePrefValue) {
-            "light" -> R.style.Theme_RetroMusic_Light
-            "dark" -> R.style.Theme_RetroMusic
-            else -> R.style.Theme_RetroMusic
-        }
-    }
-
+    // Lado B: grade da home fixa no catalogo oficial (artistas em
+    // item_artist, albuns em item_image); estilo salvo e ignorado.
     val homeArtistGridStyle: Int
-        get() {
-            val position = sharedPreferences.getStringOrDefault(
-                HOME_ARTIST_GRID_STYLE, "0"
-            ).toInt()
-            val layoutRes =
-                App.getContext().resources.obtainTypedArray(R.array.pref_home_grid_style_layout)
-                    .use {
-                        it.getResourceId(position, 0)
-                    }
-            return if (layoutRes == 0) {
-                R.layout.item_artist
-            } else layoutRes
-        }
+        get() = R.layout.item_artist
 
     val homeAlbumGridStyle: Int
-        get() {
-            val position = sharedPreferences.getStringOrDefault(
-                HOME_ALBUM_GRID_STYLE, "4"
-            ).toInt()
-            val layoutRes = App.getContext()
-                .resources.obtainTypedArray(R.array.pref_home_grid_style_layout).use {
-                    it.getResourceId(position, 0)
-                }
-            return if (layoutRes == 0) {
-                R.layout.item_image
-            } else layoutRes
-        }
+        get() = R.layout.item_image
 
+    // Lado B: rotulos da navegacao fixos no modo automatico oficial.
     val tabTitleMode: Int
-        get() {
-            return when (sharedPreferences.getStringOrDefault(
-                TAB_TEXT_MODE, "0"
-            ).toInt()) {
-                0 -> BottomNavigationView.LABEL_VISIBILITY_AUTO
-                1 -> BottomNavigationView.LABEL_VISIBILITY_LABELED
-                2 -> BottomNavigationView.LABEL_VISIBILITY_SELECTED
-                3 -> BottomNavigationView.LABEL_VISIBILITY_UNLABELED
-                else -> BottomNavigationView.LABEL_VISIBILITY_LABELED
-            }
-        }
+        get() = BottomNavigationView.LABEL_VISIBILITY_AUTO
 
 
     var songGridSize
@@ -650,24 +514,10 @@ object PreferenceUtil {
             putInt(PLAYLIST_GRID_SIZE, value)
         }
 
-    // Lado B: o Tocando Agora oficial e o CARTAO (NowPlayingScreen.Card,
-    // CardFragment), com a capa Full que e o par dele. A leitura ignora
-    // qualquer estilo salvo de versoes anteriores e o seletor saiu das
-    // configuracoes: nao ha como mudar.
-    var albumCoverStyle: AlbumCoverStyle
-        get() = AlbumCoverStyle.Full
-        set(value) = sharedPreferences.edit { putInt(ALBUM_COVER_STYLE, AlbumCoverStyle.Full.id) }
-
-    var nowPlayingScreen: NowPlayingScreen
-        get() = NowPlayingScreen.Card
-        set(value) = sharedPreferences.edit {
-            putInt(NOW_PLAYING_SCREEN_ID, NowPlayingScreen.Card.id)
-            putInt(ALBUM_COVER_STYLE, AlbumCoverStyle.Full.id)
-        }
-
-    // Lado B: transicao da capa fixa, sem seletor.
-    val albumCoverTransform: ViewPager.PageTransformer
-        get() = NormalPageTransformer()
+    // Lado B: o Tocando Agora oficial e o CARTAO (CardFragment, capa
+    // quadrada), instanciado direto em AbsSlidingMusicPanelActivity.
+    // Nao ha seletor de estilo nem de capa: now_playing_screen_id e
+    // album_cover_style_id salvos sao simplesmente ignorados.
 
     var startDirectory: File
         get() {
@@ -728,11 +578,9 @@ object PreferenceUtil {
             return (System.currentTimeMillis() - interval) / 1000
         }
 
+    // Lado B: sugestoes da home sempre ligadas (comportamento oficial).
     val homeSuggestions: Boolean
-        get() = sharedPreferences.getBoolean(
-            TOGGLE_SUGGESTIONS,
-            true
-        )
+        get() = true
 
     val pauseHistory: Boolean
         get() = sharedPreferences.getBoolean(
@@ -772,14 +620,13 @@ object PreferenceUtil {
 
     val isCrossfadeEnabled get() = crossFadeDuration > 0
 
+    // Lado B: sem Material You; cores dinamicas nunca entram.
     val materialYou
-        get() = sharedPreferences.getBoolean(MATERIAL_YOU, false)
+        get() = false
 
+    // Lado B: fonte oficial (Manrope via FontThemeOverlay) sempre aplicada.
     val isCustomFont
-        get() = sharedPreferences.getBoolean(CUSTOM_FONT, true)
-
-    val isSnowFalling
-        get() = sharedPreferences.getBoolean(SNOWFALL, false)
+        get() = true
 
     val lyricsType: CoverLyricsType
         get() = if (sharedPreferences.getString(LYRICS_TYPE, "0") == "0") {
@@ -798,24 +645,20 @@ object PreferenceUtil {
             .getFloat(PLAYBACK_PITCH, 1F)
         set(value) = sharedPreferences.edit { putFloat(PLAYBACK_PITCH, value) }
 
+    // Lado B: appbar fixa no modo simples oficial.
     val appBarMode: TopAppBarLayout.AppBarMode
-        get() = if (sharedPreferences.getString(APPBAR_MODE, "1") == "0") {
-            TopAppBarLayout.AppBarMode.COLLAPSING
-        } else {
-            TopAppBarLayout.AppBarMode.SIMPLE
-        }
+        get() = TopAppBarLayout.AppBarMode.SIMPLE
 
+    // Lado B: destaque nunca vem do papel de parede; e sempre o ambar.
     val wallpaperAccent
-        get() = sharedPreferences.getBoolean(
-            WALLPAPER_ACCENT,
-            VersionUtils.hasOreoMR1() && !VersionUtils.hasS()
-        )
+        get() = false
 
     val lyricsScreenOn
         get() = sharedPreferences.getBoolean(SCREEN_ON_LYRICS, false)
 
+    // Lado B: botao de play oficial e o arredondado (RoundedFABOverlay).
     val circlePlayButton
-        get() = sharedPreferences.getBoolean(CIRCLE_PLAY_BUTTON, false)
+        get() = false
 
     val swipeAnywhereToChangeSong
         get() = sharedPreferences.getBoolean(SWIPE_ANYWHERE_NOW_PLAYING, true)

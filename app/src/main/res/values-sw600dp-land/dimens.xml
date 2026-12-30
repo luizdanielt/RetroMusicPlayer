@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lado B 0.10: tablet deitado — vence sw600dp e land isolados, entao
+     repete os tetos de altura curta sem perder a margem larga. -->
+<resources>
+    <dimen name="ladob_masthead_text_max">160sp</dimen>
+    <dimen name="ladob_player_title_max">58sp</dimen>
+    <dimen name="ladob_cover_margin_top">72dp</dimen>
+    <dimen name="ladob_cover_margin_bottom">210dp</dimen>
+    <dimen name="ladob_cover_shadow_top">88dp</dimen>
+    <dimen name="ladob_cover_shadow_bottom">194dp</dimen>
+</resources>

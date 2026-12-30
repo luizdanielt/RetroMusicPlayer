@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lado B 0.10: tela larga (tablet/fold aberto) — margem maior e tetos
+     de autoSize maiores para o poster continuar enchendo a largura. -->
+<resources>
+    <dimen name="ladob_page_padding">32dp</dimen>
+    <dimen name="ladob_masthead_text_max">240sp</dimen>
+    <dimen name="ladob_poster_title_max">48sp</dimen>
+    <dimen name="ladob_destaque_text_max">56sp</dimen>
+    <dimen name="ladob_player_title_max">64sp</dimen>
+    <dimen name="ladob_player_content_start">64dp</dimen>
+    <dimen name="ladob_player_title_end">128dp</dimen>
+    <dimen name="ladob_cover_margin_top">120dp</dimen>
+    <dimen name="ladob_cover_margin_bottom">380dp</dimen>
+    <dimen name="ladob_cover_margin_end">72dp</dimen>
+    <dimen name="ladob_cover_shadow_start">80dp</dimen>
+    <dimen name="ladob_cover_shadow_top">136dp</dimen>
+    <dimen name="ladob_cover_shadow_end">56dp</dimen>
+    <dimen name="ladob_cover_shadow_bottom">364dp</dimen>
+</resources>

@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lado B 0.9 (imagem A aprovada): kicker com filete ambar, LADOB poster
+<!-- Lado B 0.10 (imagem A): kicker com filete ambar, LADOB poster
      colado (B ambar, sem espaco) enchendo a largura, linha de arquivo com
-     filete e quadradinho ambar. Sem barra ambar larga nem sulcos soltos. -->
+     filete e quadradinho ambar. O masthead e um TextView so (span ambar
+     no B) com autoSize uniforme: encolhe em tela estreita/fonte ampliada
+     e cresce ate o teto do qualificador (values/sw600dp/land), sem
+     partir a palavra nem estourar a largura. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingStart="16dp"
+    android:paddingStart="@dimen/ladob_page_padding"
     android:paddingTop="14dp"
-    android:paddingEnd="16dp"
+    android:paddingEnd="@dimen/ladob_page_padding"
     android:paddingBottom="2dp">
 
     <LinearLayout
@@ -26,81 +29,102 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/mastheadKicker"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="14sp"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            app:autoSizeMaxTextSize="14sp"
+            app:autoSizeMinTextSize="10sp"
+            app:autoSizeStepGranularity="1sp"
+            app:autoSizeTextType="uniform"
+            android:ellipsize="end"
             android:fontFamily="@font/barlow_condensed_semibold"
             app:fontFamily="@font/barlow_condensed_semibold"
             android:letterSpacing="0.24"
+            android:maxLines="1"
             android:text="@string/ladob_masthead_kicker"
             android:textAllCaps="true"
             android:textColor="@color/ladob_amber"
             android:textSize="14sp" />
     </LinearLayout>
 
-    <LinearLayout
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/mastheadWord"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="0dp"
-        android:orientation="horizontal">
+        android:autoSizeMaxTextSize="@dimen/ladob_masthead_text_max"
+        android:autoSizeMinTextSize="@dimen/ladob_masthead_text_min"
+        android:autoSizeStepGranularity="2sp"
+        android:autoSizeTextType="uniform"
+        app:autoSizeMaxTextSize="@dimen/ladob_masthead_text_max"
+        app:autoSizeMinTextSize="@dimen/ladob_masthead_text_min"
+        app:autoSizeStepGranularity="2sp"
+        app:autoSizeTextType="uniform"
+        android:fontFamily="@font/barlow_condensed_semibold"
+        app:fontFamily="@font/barlow_condensed_semibold"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:lineSpacingMultiplier="0.9"
+        android:maxLines="1"
+        android:text="@string/ladob_masthead_word"
+        android:textColor="@color/ladob_offwhite"
+        android:textSize="@dimen/ladob_masthead_text_max" />
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/mastheadLado"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/barlow_condensed_semibold"
-            app:fontFamily="@font/barlow_condensed_semibold"
-            android:includeFontPadding="false"
-            android:letterSpacing="-0.01"
-            android:lineSpacingMultiplier="0.9"
-            android:text="LADO"
-            android:textColor="@color/ladob_offwhite"
-            android:textSize="146sp" />
-
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/mastheadB"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/barlow_condensed_semibold"
-            app:fontFamily="@font/barlow_condensed_semibold"
-            android:includeFontPadding="false"
-            android:letterSpacing="-0.01"
-            android:lineSpacingMultiplier="0.9"
-            android:text="B"
-            android:textColor="@color/ladob_amber"
-            android:textSize="146sp" />
-    </LinearLayout>
-
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:layout_marginTop="2dp">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/mastheadSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:autoSizeMaxTextSize="13sp"
+            android:autoSizeMinTextSize="9sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            app:autoSizeMaxTextSize="13sp"
+            app:autoSizeMinTextSize="9sp"
+            app:autoSizeStepGranularity="1sp"
+            app:autoSizeTextType="uniform"
+            app:layout_constrainedWidth="true"
+            android:ellipsize="end"
             android:fontFamily="@font/barlow_condensed"
             app:fontFamily="@font/barlow_condensed"
             android:letterSpacing="0.28"
+            android:maxLines="1"
             android:text="@string/ladob_masthead_archive"
             android:textAllCaps="true"
             android:textColor="@color/ladob_offwhite"
-            android:textSize="13sp" />
+            android:textSize="13sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/mastheadArchiveRule"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <View
+            android:id="@+id/mastheadArchiveRule"
             android:layout_width="0dp"
             android:layout_height="1dp"
             android:layout_marginStart="14dp"
             android:layout_marginEnd="10dp"
-            android:layout_weight="1"
             android:alpha="0.5"
-            android:background="@color/ladob_offwhite" />
+            android:background="@color/ladob_offwhite"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/mastheadArchiveSquare"
+            app:layout_constraintStart_toEndOf="@id/mastheadSubtitle"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <View
+            android:id="@+id/mastheadArchiveSquare"
             android:layout_width="7dp"
             android:layout_height="7dp"
-            android:background="@color/ladob_amber" />
-    </LinearLayout>
+            android:background="@color/ladob_amber"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </LinearLayout>

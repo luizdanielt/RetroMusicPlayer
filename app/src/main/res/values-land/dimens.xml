@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lado B 0.10: paisagem tem altura curta — masthead com teto menor e
+     capa do player sem a reserva vertical do retrato (104+346dp nao
+     cabia na altura de um celular deitado e espremia a capa). -->
+<resources>
+    <dimen name="ladob_masthead_text_max">132sp</dimen>
+    <dimen name="ladob_player_title_max">58sp</dimen>
+    <dimen name="ladob_cover_margin_top">72dp</dimen>
+    <dimen name="ladob_cover_margin_bottom">190dp</dimen>
+    <dimen name="ladob_cover_shadow_top">88dp</dimen>
+    <dimen name="ladob_cover_shadow_bottom">174dp</dimen>
+</resources>

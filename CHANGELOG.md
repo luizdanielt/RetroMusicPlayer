@@ -1,5 +1,26 @@
 # Histórico de versões do Lado B
 
+## 0.10.0 — 30/12/2026
+
+Pacote que eu aprovei depois da auditoria: correções visuais,
+responsividade e limpeza do que sobrou do app original.
+
+- **Correções**: "BIBLIOTECA" não quebra mais no bloco poster da home
+  (o texto empilhou: "Tua / biblioteca, / tuas regras."); o bloco
+  "Virar o disco" do destaque não corta mais na rolagem.
+- **Responsividade**: o app se adapta ao tamanho da tela de qualquer
+  celular, bonito e organizado — masthead, poster, índice, destaque e
+  título do player com tipografia fluida que enche a largura sem
+  partir palavra, e tamanhos próprios para telas grandes e paisagem.
+- **Limpeza**: saíram as configurações visuais herdadas que brigavam
+  com o estilo oficial (tema, Material You, cor de destaque e
+  variantes, fonte personalizada, snowfall, botão circular, desfoque
+  ajustável, grade da home, banner/sugestões ligáveis) e o código
+  morto dos 17 estilos antigos de player. Quem tinha alguma dessas
+  preferências gravadas cai direto no visual oficial. Áudio,
+  equalizador, fade, headset, letras e sincronização com o PC ficam
+  como estavam.
+
 ## 0.9.0 — 30/12/2026
 
 Home e player refeitos a partir das duas imagens que eu aprovei — a 0.8

@@ -48,8 +48,11 @@ cartão, do meu jeito: tua biblioteca, tuas regras.
   nada é apagado do celular, nunca. Sem conta, só na rede local.
 - Artistas e álbuns como catálogo de loja de disco: número no canto da
   foto, código LB- na capa, nomes condensados em caixa alta.
-- A tela Tocando Agora é a versão cartão, oficial e sem seletor de
-  estilo — é a cara do Lado B e pronto.
+- A tela Tocando Agora tem um estilo só, oficial e sem seletor: fundo
+  na cor da capa, título condensado gigante, etiqueta âmbar e a linha
+  da letra sincronizada — é a cara do Lado B e pronto.
+- O visual se adapta ao tamanho da tela do celular onde estiver
+  instalado, sem perder a organização.
 - Instala ao lado do Retro original, sem brigar com ele
   (pacote `br.daniel.ladob`).
 

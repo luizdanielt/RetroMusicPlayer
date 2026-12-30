@@ -22,13 +22,10 @@ import code.name.monkey.appthemehelper.util.VersionUtils
 import code.name.monkey.retromusic.activities.ErrorActivity
 import code.name.monkey.retromusic.activities.MainActivity
 import code.name.monkey.retromusic.appshortcuts.DynamicShortcutManager
-import code.name.monkey.retromusic.helper.WallpaperAccentManager
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 
 class App : Application() {
-
-    private val wallpaperAccentManager = WallpaperAccentManager(this)
 
     override fun onCreate() {
         super.onCreate()
@@ -38,14 +35,16 @@ class App : Application() {
             androidContext(this@App)
             modules(appModules)
         }
-        // default theme
-        if (!ThemeStore.isConfigured(this, 3)) {
+        // Lado B: destaque oficial e sempre o ambar. Se uma versao
+        // anterior guardou outra cor, ela e corrigida aqui na leitura
+        // (so escreve quando difere, sem loop de recreate).
+        val amber = androidx.core.content.ContextCompat.getColor(this, R.color.ladob_accent)
+        if (!ThemeStore.isConfigured(this, 3) || ThemeStore.accentColor(this) != amber) {
             ThemeStore.editTheme(this)
-                .accentColorRes(R.color.ladob_accent)
+                .accentColor(amber)
                 .coloredNavigationBar(true)
                 .commit()
         }
-        wallpaperAccentManager.init()
 
         if (VersionUtils.hasNougatMR())
             DynamicShortcutManager(this).initDynamicShortcuts()
@@ -57,11 +56,6 @@ class App : Application() {
         // Set Default values for now playing preferences
         // This will reduce startup time for now playing settings fragment as Preference listener of AbsSlidingMusicPanelActivity won't be called
         PreferenceManager.setDefaultValues(this, R.xml.pref_now_playing_screen, false)
-    }
-
-    override fun onTerminate() {
-        super.onTerminate()
-        wallpaperAccentManager.release()
     }
 
     companion object {

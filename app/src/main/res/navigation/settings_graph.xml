@@ -11,14 +11,6 @@
         tools:layout="@layout/fragment_main_settings">
 
         <action
-            android:id="@+id/action_mainSettingsFragment_to_themeSettingsFragment"
-            app:destination="@id/themeSettingsFragment"
-            app:enterAnim="@anim/retro_fragment_open_enter"
-            app:exitAnim="@anim/retro_fragment_open_exit"
-            app:popEnterAnim="@anim/retro_fragment_close_enter"
-            app:popExitAnim="@anim/retro_fragment_close_exit" />
-
-        <action
             android:id="@+id/action_mainSettingsFragment_to_imageSettingFragment"
             app:destination="@id/imageSettingFragment"
             app:enterAnim="@anim/retro_fragment_open_enter"
@@ -110,11 +102,6 @@
         android:id="@+id/personalizeSettingsFragment"
         android:name="code.name.monkey.retromusic.fragments.settings.PersonalizeSettingsFragment"
         android:label="Personalize" />
-
-    <fragment
-        android:id="@+id/themeSettingsFragment"
-        android:name="code.name.monkey.retromusic.fragments.settings.ThemeSettingsFragment"
-        android:label="Look &amp; Feel" />
 
     <fragment
         android:id="@+id/aboutActivity"

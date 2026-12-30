@@ -69,4 +69,22 @@
     <dimen name="seekbar_padding">16dp</dimen>
     <dimen name="cast_mini_controller_height">64dp</dimen>
     <dimen name="cast_mini_controller_image_size">48dp</dimen>
+    <!-- Lado B 0.10 responsivo: tetos de autoSize e margens editoriais.
+         Qualificadores sw600dp/land sobrescrevem so onde a estrutura muda. -->
+    <dimen name="ladob_page_padding">16dp</dimen>
+    <dimen name="ladob_masthead_text_min">72sp</dimen>
+    <dimen name="ladob_masthead_text_max">172sp</dimen>
+    <dimen name="ladob_poster_title_max">40sp</dimen>
+    <dimen name="ladob_destaque_text_max">40sp</dimen>
+    <dimen name="ladob_player_title_min">26sp</dimen>
+    <dimen name="ladob_player_title_max">54sp</dimen>
+    <dimen name="ladob_player_content_start">34dp</dimen>
+    <dimen name="ladob_player_title_end">64dp</dimen>
+    <dimen name="ladob_cover_margin_top">104dp</dimen>
+    <dimen name="ladob_cover_margin_bottom">346dp</dimen>
+    <dimen name="ladob_cover_margin_end">40dp</dimen>
+    <dimen name="ladob_cover_shadow_start">50dp</dimen>
+    <dimen name="ladob_cover_shadow_top">120dp</dimen>
+    <dimen name="ladob_cover_shadow_end">24dp</dimen>
+    <dimen name="ladob_cover_shadow_bottom">330dp</dimen>
 </resources>
