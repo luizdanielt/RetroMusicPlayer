@@ -25,7 +25,7 @@ import java.io.*
  */
 object LyricUtil {
     private val lrcRootPath =
-        getExternalStorageDirectory().toString() + "/RetroMusic/lyrics/"
+        getExternalStorageDirectory().toString() + "/LadoB/lyrics/"
     private const val TAG = "LyricUtil"
     fun writeLrcToLoc(
         title: String, artist: String, lrcContext: String

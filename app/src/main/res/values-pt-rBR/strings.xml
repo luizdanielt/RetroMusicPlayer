@@ -68,7 +68,7 @@
         <item quantity="other">Álbuns</item>
     </plurals>
     <string name="always">Sempre</string>
-    <string name="app_share">Ei, confira este reprodutor de música em: https://play.google.com/store/apps/details?id=%s</string>
+    <string name="app_share">Lado B, uma revista de música que toca: https://github.com/luizdanielt/RetroMusicPlayer/releases</string>
     <string name="app_shortcut_shuffle_all_short">Embaralhar</string>
     <string name="app_shortcut_top_tracks_short">Melhores Músicas</string>
     <string name="app_widget_big_name">Imagem Inteira</string>
@@ -505,6 +505,7 @@
     <string name="scan_complete">Escaneamento completo: %1$d itens encontrados.</string>
     <string name="pref_save_last_directory_summary">When switching to folder view, restore last used directory</string>
     <string name="pref_save_last_directory_title">Save Last Directory</string>
+    <string name="ladob_open_source_section">Código aberto</string>
     <string name="ladob_masthead_kicker">Batalha · Alagoas — edição do dia</string>
     <string name="ladob_masthead_subtitle">Uma revista de música que toca. Tua biblioteca, tuas regras.</string>
     <string name="ladob_about_title">Lado B</string>

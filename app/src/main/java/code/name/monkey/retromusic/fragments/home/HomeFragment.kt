@@ -19,7 +19,6 @@ import android.view.*
 import android.view.MenuItem.SHOW_AS_ACTION_IF_ROOM
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.os.bundleOf
-import androidx.core.text.parseAsHtml
 import androidx.core.view.doOnLayout
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
@@ -170,9 +169,8 @@ class HomeFragment :
         binding.toolbar.setNavigationOnClickListener {
             findNavController().navigate(R.id.action_search, null, navOptions)
         }
-        val hexColor = String.format("#%06X", 0xFFFFFF and accentColor())
-        val appName = "Retro <font color=$hexColor>Music</font>".parseAsHtml()
-        binding.appBarLayout.title = appName
+        // Sem titulo na toolbar: o masthead editorial da home ja e a capa.
+        binding.appBarLayout.title = null
     }
 
     private fun loadProfile() {

@@ -50,7 +50,7 @@
     </style>
 
     <style name="ToolbarTextAppearanceNormal">
-        <item name="android:fontFamily">@font/barlow_condensed_semibold</item>
+        <item name="android:fontFamily">@font/barlow_condensed</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:textSize">22sp</item>
@@ -85,19 +85,19 @@
     </style>
 
     <style name="TextViewHeadline4" parent="TextAppearance.MaterialComponents.Headline4">
-        <item name="android:fontFamily">@font/barlow_condensed_semibold</item>
+        <item name="android:fontFamily">@font/barlow_condensed</item>
         <item name="android:letterSpacing">0.01</item>
     </style>
 
     <style name="TextViewHeadline5" parent="TextAppearance.MaterialComponents.Headline5">
-        <item name="android:fontFamily">@font/barlow_condensed_semibold</item>
+        <item name="android:fontFamily">@font/barlow_condensed</item>
         <item name="android:letterSpacing">0.01</item>
     </style>
 
     <style name="TextViewCaption" parent="TextAppearance.MaterialComponents.Caption" />
 
     <style name="TextViewHeadline6" parent="TextAppearance.MaterialComponents.Headline6">
-        <item name="android:fontFamily">@font/barlow_condensed_semibold</item>
+        <item name="android:fontFamily">@font/barlow_condensed</item>
         <item name="android:letterSpacing">0.02</item>
     </style>
 
@@ -116,7 +116,7 @@
     <style name="TextViewBody2" parent="TextAppearance.MaterialComponents.Body2" />
 
     <style name="TextViewOverline" parent="TextAppearance.MaterialComponents.Overline">
-        <item name="android:fontFamily">@font/barlow_condensed_semibold</item>
+        <item name="android:fontFamily">@font/barlow_condensed</item>
         <item name="android:letterSpacing">0.18</item>
     </style>
 
@@ -229,7 +229,7 @@
         <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.LadoB.Editorial</item>
         <item name="strokeColor">@color/ladob_amber</item>
         <item name="strokeWidth">1dp</item>
-        <item name="android:fontFamily">@font/barlow_condensed_semibold</item>
+        <item name="android:fontFamily">@font/barlow_condensed</item>
         <item name="android:letterSpacing">0.08</item>
         <item name="android:textAllCaps">true</item>
         <item name="iconPadding">16dp</item>

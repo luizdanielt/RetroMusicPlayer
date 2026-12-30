@@ -19,29 +19,22 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.app.ShareCompat
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.DefaultItemAnimator
-import androidx.recyclerview.widget.LinearLayoutManager
 import code.name.monkey.retromusic.Constants
 import code.name.monkey.retromusic.R
-import code.name.monkey.retromusic.adapter.ContributorAdapter
 import code.name.monkey.retromusic.databinding.FragmentAboutBinding
 import code.name.monkey.retromusic.extensions.openUrl
-import code.name.monkey.retromusic.fragments.LibraryViewModel
 import code.name.monkey.retromusic.util.NavigationUtil
 import dev.chrisbanes.insetter.applyInsetter
-import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
 class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener {
     private var _binding: FragmentAboutBinding? = null
     private val binding get() = _binding!!
-    private val libraryViewModel by activityViewModel<LibraryViewModel>()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentAboutBinding.bind(view)
         binding.aboutContent.cardOther.version.setSummary(getAppVersion())
         setUpView()
-        loadContributors()
 
         binding.aboutContent.root.applyInsetter {
             type(navigationBars = true) {
@@ -96,17 +89,6 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener {
             .startChooser()
     }
 
-    private fun loadContributors() {
-        val contributorAdapter = ContributorAdapter(emptyList())
-        binding.aboutContent.cardCredit.recyclerView.apply {
-            layoutManager = LinearLayoutManager(requireContext())
-            itemAnimator = DefaultItemAnimator()
-            adapter = contributorAdapter
-        }
-        libraryViewModel.fetchContributors().observe(viewLifecycleOwner) { contributors ->
-            contributorAdapter.swapData(contributors)
-        }
-    }
 
     override fun onDestroyView() {
         super.onDestroyView()

@@ -54,3 +54,18 @@ Nada de roxo por padrão. Nada de gradiente neon. A cor viva é da capa, não da
   “Retro Music” só aparece na atribuição/licença.
 - Sem conta, sem anúncio, sem algoritmo. A biblioteca é do Daniel, no cartão dele.
 - Logo: “b” de sulcos concêntricos + Play âmbar, sem texto.
+
+## v0.3 — limpeza de identidade (revisão Impeccable/Hallmark)
+
+- Nome visível é **Lado B** em onboarding, toolbars, Sobre, compartilhamento,
+  pastas de backup/letra (`LadoB/`) e strings de todos os idiomas. “Retro Music”
+  só resta na atribuição ao projeto original e na licença GPLv3.
+- Toolbar da home sem título: o masthead é a capa; repetir o nome em cima é ruído.
+- Sobre sem card de equipe nem seção de apoio do projeto original: cabeçalho do
+  Daniel, atribuição compacta, código-fonte do fork e licenças.
+- **Acento de marca é o âmbar `#F4A623` por padrão.** Material You (cor do papel
+  de parede) não nasce ligado; só entra se o Daniel ligar nas configurações.
+  Quem já tinha a v0.2 e nunca mexeu nisso recebe o âmbar ao atualizar; quem
+  ligou de propósito mantém a escolha.
+- Tipografia editorial referenciada pela família `@font/barlow_condensed`
+  (Medium 500 / SemiBold 600), nunca pelo arquivo TTF solto.

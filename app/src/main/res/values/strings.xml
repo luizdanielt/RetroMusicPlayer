@@ -68,7 +68,7 @@
         <item quantity="other">Albums</item>
     </plurals>
     <string name="always">Always</string>
-    <string name="app_share">Hey check out this cool music player at: https://play.google.com/store/apps/details?id=%s</string>
+    <string name="app_share">Lado B, a music magazine that plays: https://github.com/luizdanielt/RetroMusicPlayer/releases</string>
     <string name="app_shortcut_shuffle_all_short">Shuffle</string>
     <string name="app_shortcut_top_tracks_short">Top Tracks</string>
     <string name="app_widget_big_name">Full Image</string>
@@ -528,6 +528,7 @@
     <string name="try_retro_music_premium" translatable="false" />
     <string name="listing_files" translatable="false" />
 
+    <string name="ladob_open_source_section">Open source</string>
     <string name="ladob_masthead_kicker">Batalha · Alagoas — daily edition</string>
     <string name="ladob_masthead_subtitle">A music magazine that plays. Your library, your rules.</string>
     <string name="ladob_about_title">Lado B</string>
