@@ -39,7 +39,6 @@
         android:layout_marginEnd="10dp"
         app:backgroundTint="@color/ladob_amber"
         app:borderWidth="0dp"
-        app:customSize="68dp"
         app:elevation="0dp"
         app:fabCustomSize="68dp"
         app:maxImageSize="36dp"
