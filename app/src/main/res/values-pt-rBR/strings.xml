@@ -521,4 +521,5 @@
     <string name="ladob_index_last_added">02 — Adições recentes</string>
     <string name="ladob_index_top_played">03 — Mais tocadas</string>
     <string name="ladob_index_shuffle">04 — Aleatório</string>
+    <string name="ladob_lyrics_loading">Buscando letra sincronizada…</string>
 </resources>

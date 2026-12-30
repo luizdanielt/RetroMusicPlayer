@@ -1,149 +1,65 @@
-<p align="center">
-  <a href="https://retromusic.app">
-    <img src="app\src\main\ic_launcher-web.png" height="128">
-    <h1 align="center">Retro Music Player 🎵</h1>
-  </a>
-</p>
-<p align="center">
-  <a href="https://github.com/RetroMusicPlayer/RetroMusicPlayer" style="text-decoration:none" area-label="Android">
-    <img src="https://img.shields.io/badge/Platform-Android-green.svg">
-  </a>
-  <a href="https://github.com/RetroMusicPlayer/RetroMusicPlayer/actions/workflows/android.yml" style="text-decoration:none" area-label="Build Status">
-    <img src="https://github.com/RetroMusicPlayer/RetroMusicPlayer/actions/workflows/android.yml/badge.svg">
-  </a>
-  <a href="https://github.com/RetroMusicPlayer/RetroMusicPlayer" style="text-decoration:none" area-label="Min API: 21">
-    <img src="https://img.shields.io/badge/minSdkVersion-21-green.svg">
-  </a>
-  <a href="https://play.google.com/store/apps/details?id=code.name.monkey.retromusic" style="text-decoration:none" area-label="Play Store">
-    <img src="https://img.shields.io/badge/Download-Google_Play-green.svg">
-  </a>
-  <a href="https://github.com/RetroMusicPlayer/RetroMusicPlayer/blob/master/LICENSE.md" style="text-decoration:none" area-label="License: GPL v3">
-    <img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg">
-  </a>
-  <a href="https://twitter.com/retromusicapp" style="text-decoration:none" area-label="Twitter Follow">
-    <img src="https://img.shields.io/twitter/follow/retromusicapp?style=social">
-  </a>
-  <a href="https://crowdin.com/project/retromusicplayer" style="text-decoration:none" area-label="Crowdin">
-    <img src="https://badges.crowdin.net/retromusicplayer/localized.svg">
-  </a>
+# Lado B
 
-</p>
+Meu player de música pessoal para Android. Fiz a partir do
+[Retro Music Player](https://github.com/RetroMusicPlayer/RetroMusicPlayer),
+que já era um player local muito bom, e fui deixando ele com a minha cara:
+editorial, underground e bonito, com a cor da tela nascendo da capa do
+álbum que está tocando.
 
-___
-# We're looking for more contributors and maintainers!
-# If you'd like to be a maintainer, please DM us on [Telegram](https://telegram.me/Daksh777) or [Twitter](https://twitter.com/0xDPJ)
-# All contributions are welcome!
-___
+Sem conta, sem anúncio, sem algoritmo. Minha biblioteca fica no meu
+cartão, do meu jeito: tua biblioteca, tuas regras.
 
-## 🆕 Material You Design Music Player for Android music lovers 
+**Baixar:** [Lado-B.apk](https://github.com/luizdanielt/RetroMusicPlayer/releases/download/lado-b-v0.1/Lado-B.apk)
+(o link é sempre o mesmo; a versão nova substitui a anterior na release)
 
-## Download
-| Play Store | F-Droid | Obtanium |
-|:-:|:-:|:-:|
-| [<img src="assets/google-play-badge.png" height="80">](https://play.google.com/store/apps/details?id=code.name.monkey.retromusic) | [<img src="https://f-droid.org/badge/get-it-on.png" height="80">](https://f-droid.org/en/packages/code.name.monkey.retromusic/) | <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/{%22id%22:%22code.name.monkey.retromusic%22,%22url%22:%22https://github.com/RetroMusicPlayer/RetroMusicPlayer%22,%22author%22:%22RetroMusicPlayer%22,%22name%22:%22Retro Music Player%22}"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/b1c8ac6f2ab08497189721a788a5763e28ff64cd/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
- |
+## Como ele é
 
-or get it from the [GitHub Releases](https://github.com/RetroMusicPlayer/RetroMusicPlayer/releases).
+- Preto profundo `#0E0E0F`, papel `#F2F0EB` e um único acento âmbar
+  `#F4A623`. Nada de roxo por padrão, nada de clone de streaming.
+- Tela inicial tipo poster: LADO B gigante em Barlow Condensed, atalhos
+  como índice numerado de catálogo de loja de disco (01 Histórico,
+  02 Adições recentes, 03 Mais tocadas, 04 Aleatório), títulos de seção
+  como etiqueta âmbar e capas sempre quadradas, como capa de disco.
+- Logo própria: o "b" de sulcos concêntricos com o Play âmbar no vão.
+- Tela Tocando com a cor vindo da capa do álbum.
+- O padrão visual está registrado em [DESIGN.md](DESIGN.md) e o histórico
+  de versões em [CHANGELOG.md](CHANGELOG.md).
 
-## ⚠ Join [@retromusiclog](https://telegram.me/retromusiclog) on Telegram for important updates.
-___
+## O que ele faz
 
-## 📱 Screenshots
-### App Themes
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" width="200"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg" width="200"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg" width="200"/> |
-|:---:|:---:|:---:|
-|Clearly white| Kinda dark | Just black|
+- Toca a biblioteca local (MP3 e companhia), com álbuns, artistas,
+  playlists, fila, aleatório e tudo que o Retro já fazia bem.
+- **Letras sincronizadas automáticas**: ao abrir a letra de uma música,
+  o app busca a versão sincronizada no [LRCLIB](https://lrclib.net)
+  (gratuito, sem conta e sem chave), mostra em karaokê acompanhando a
+  reprodução e guarda em cache no aparelho para funcionar offline.
+  Só vão para a rede o título, o artista, o álbum e a duração da faixa.
+  Arquivo `.lrc` local e letra embutida na tag continuam tendo prioridade.
+- Instala ao lado do Retro original, sem brigar com ele
+  (pacote `br.daniel.ladob`).
 
-### Player screen
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" width="200"/>| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg" width="200"/>| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg" width="200"/>| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.jpg" width="200"/>| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.jpg" width="200"/>|
-|:---:|:---:|:---:|:---:|:---:|
-| Home | Songs | Albums | Artists | Settings |
+## Como compilar
 
-### Synced lyrics screen (Over Cover)
-| <img src="screenshots/synced_over_light.jpg" width="200"/>| <img src="screenshots/synced_over_dark.jpg" width="200"/>| <img src="screenshots/synced_over_black.jpg" width="200"/>|
-|:---:|:---:|:---:|
-| Synced Over Cover light | Synced Over Cover dark | Synced Over Cover black |
+O build roda no GitHub Actions a cada push na branch `dev`
+(workflow `.github/workflows/lado-b.yml`): Java 21, baixa as fontes
+Barlow Condensed do Google Fonts e compila o flavor `fdroid` em debug,
+publicando o APK na release. Localmente é o Gradle de sempre:
 
-### Synced lyrics screen (Replace Cover)
-| <img src="screenshots/synced_replace_light.jpg" width="200"/>| <img src="screenshots/synced_replace_dark.jpg" width="200"/>| <img src="screenshots/synced_replace_black.jpg" width="200"/>|
-|:---:|:---:|:---:|
-| Synced Replace Cover light | Synced Replace Cover dark | Synced Replace Cover black |
+```sh
+./gradlew :app:assembleFdroidDebug
+```
 
-### 10+ Now playing themes
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg" width="200"/>	|<img src="screenshots/fit.jpg" width="200"/>|   <img src="screenshots/flat.jpg" width="200"/>  	|    <img src="screenshots/color.jpg" width="200"/> 	|     <img src="screenshots/material.jpg" width="200"/>	|
-|:-----:	|:-----:	|:-----:	|:-----:	|:-----:	|
-| Normal 	| Fit 	| Flat 	| Color 	| Material 	|
+## Licença e créditos
 
-| <img src="screenshots/classic.jpg" width="200"/>	|<img src="screenshots/adaptive.jpg" width="200"/>|   <img src="screenshots/blur.jpg" width="200"/>  	|    <img src="screenshots/tiny.jpg" width="200"/> 	|     <img src="screenshots/peek.jpg" width="200"/>	|
-|:-----:	|:-----:	|:-----:	|:-----:	|:-----:	|
-| Classic 	| Adaptive 	| Blur 	| Tiny 	| Peek 	|
+GPLv3, igual ao projeto original — ver [LICENSE.md](LICENSE.md).
 
-___
+O Lado B é um fork do Retro Music Player, de Hemanth Savarla e
+contribuidores. O trabalho pesado de player é deles; eu mudei a cara,
+o nome, os padrões e fui adicionando o que faltava pra mim. Os avisos
+de copyright originais continuam no código, como a licença pede.
 
-## 🧭 Navigation never been made easier 
-Self-explanatory interface without overloaded menus.
+A fonte Barlow Condensed é do Jeremy Tribby, sob a SIL Open Font
+License 1.1. As letras sincronizadas vêm do LRCLIB, um banco aberto
+mantido pela comunidade.
 
-## 🎨 Colorful
-You can choose between three different main themes: Clearly White, Kinda
-Dark and Just Black for AMOLED displays. Select your favorite accent
-color from a color palette.
-
-## 🏠 Home
-Where you can view your recently/top played artists, albums and
-favorite songs. No other music player has this feature.
-
-## 📦 Included Features
--  Base 3 themes (Clearly White, Kinda Dark and Just Black)
--  Chromecast support
--  Choose from 10+ now playing themes
--  Driving Mode
--  Headset/Bluetooth support
--  Music duration filter
--  Android Auto support
--  Wallpaper accent picker on Android 8.1+
--  Material You support on Android 12+
--  Monet themed icon support on Android 13+
--  Folder support - Play songs by folder
--  Gapless playback
--  Volume controls
--  Carousel effect for album covers
--  Home screen widgets
--  Lock screen playback controls
--  Lyrics screen (download and sync with music)
--  Sleep timer
--  Easy drag to sort playlist & play queue
--  Tag editor
--  Create, edit and import playlists
--  Playing queue with reorder
--  User profile
--  30+ languages support (help translate the project: [Crowdin](https://crowdin.com/project/retromusicplayer)
--  Browse and play your music by songs, albums, artists, playlists and
-  genre
--  Smart Auto Playlists - Recently played, most played and history
--  Build your playlist on the go
-
-We are trying our best to bring you the best user experience. The app is regularly updated for bug fixes and new features.
-
-___
-
-
-## ❓ FAQ
-Please read the FAQ [here](https://retromusic.app/faq.html)
-
-In any case, if you find or notice any bugs please report them by creating an issue or by contacting us in the [Telegram help & feedback group](https://t.me/retromusicapp).
-If you have any feature suggestions, please create an issue with detailed information or by contacting us in the [Telegram suggestions group](https://t.me/retro_music_suggestion).
-
-## 🔗 Social links
-**Telegram:** https://t.me/retromusicapp <br>
-**Crowdin**: https://crowdin.com/project/retromusicplayer <br>
-**Pinterest:** https://pinterest.com/retromusicapp <br>
-**Twitter:** https://twitter.com/retromusicapp <br>
-
-## 🗂️ License
-
-Retro Music Player is released under the GNU General Public License v3.0
-(GPLv3), which can be found [here](LICENSE.md)
-
-
->Please note: Retro Music Player is a local music player app. It
->doesn't support music downloading or online music streaming.
+Feito por Daniel Tenório em Batalha, Alagoas.

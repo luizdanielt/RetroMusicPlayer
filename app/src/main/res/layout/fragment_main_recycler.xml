@@ -63,5 +63,6 @@
         android:layout_gravity="bottom|end"
         android:layout_marginHorizontal="16dp"
         android:contentDescription="@string/shuffle"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.LadoB.Square"
         app:srcCompat="@drawable/ic_shuffle" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

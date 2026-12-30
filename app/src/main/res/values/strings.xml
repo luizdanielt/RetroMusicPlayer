@@ -544,4 +544,5 @@
     <string name="ladob_index_last_added">02 — Recently added</string>
     <string name="ladob_index_top_played">03 — Most played</string>
     <string name="ladob_index_shuffle">04 — Shuffle all</string>
+    <string name="ladob_lyrics_loading">Searching synced lyrics…</string>
 </resources>

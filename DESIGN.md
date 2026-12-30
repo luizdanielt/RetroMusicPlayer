@@ -30,7 +30,7 @@ Nada de roxo por padrão. Nada de gradiente neon. A cor viva é da capa, não da
   Caixa alta, `letterSpacing` 0,08–0,22 conforme o papel.
 - **Barlow Condensed Medium**: subtítulo do cabeçalho e textos editoriais de apoio.
 - **Manrope**: corpo de texto e listas.
-- Escala: masthead 64sp · título da Sobre 56sp · seção 23sp · kicker 13sp · corpo 14–16sp.
+- Escala: masthead 118sp · título da Sobre 56sp · seção 23sp · kicker 13sp · corpo 14–16sp.
 
 ## Forma e espaçamento
 
@@ -42,7 +42,7 @@ Nada de roxo por padrão. Nada de gradiente neon. A cor viva é da capa, não da
 
 ## Telas
 
-- **Início:** cabeçalho “LADO B” com kicker “Batalha · Alagoas”, filete âmbar e
+- **Início:** cabeçalho “LADO B” com kicker “Som local · sem algoritmo”, filete âmbar e
   subtítulo “Tua biblioteca, tuas regras.”; seções “Em destaque”, “Recém-chegados à
   coleção”, “Os mais tocados da casa”, “Virar o disco”.
 - **Tocando:** cartaz do álbum (tema Gradient), cor da tela vindo da capa.
@@ -105,3 +105,24 @@ roxo, nada de clone de Spotify, acento âmbar padrão, cor da capa no Tocando.
 - Capa sempre quadrada 1:1, como capa de disco (pedido do Daniel no mockup:
   "as imagens não estão quadradas que nem um disco, né?"). Nada de retângulo
   largo cortando a arte na home nem nas listas de álbuns.
+
+## v0.6 — ajustes dos prints + letras sincronizadas (29/12/2026)
+
+- Masthead a 118sp em Barlow Condensed SemiBold direto
+  (`@font/barlow_condensed_semibold`), B âmbar, sulcos embaixo. Sem
+  saudação/avatar acima: o poster começa no kicker.
+- "Em destaque": capa grande quadrada 1:1 + bloco âmbar "Virar o disco"
+  com texto preto. Nada de colagem de capas miúdas.
+- Título de seção é sempre etiqueta âmbar com texto preto condensado,
+  em todas as seções da home, não só na primeira.
+- Foto de artista é quadrada (canto de 4dp), na home e na aba Artistas.
+  O `RetroShapeableImageView` forçava círculo; saiu dos itens de artista.
+- Lista de músicas: miniatura quadrada de canto reto, título Manrope
+  SemiBold, artista Manrope. Botão flutuante de aleatório quadrado
+  âmbar, sem canto arredondado genérico.
+- Letras sincronizadas automáticas via LRCLIB (lrclib.net): busca ao
+  abrir a tela de letras, karaokê na LrcView existente, cache em
+  `filesDir/ladob-lyrics/` (.lrc/.txt) para offline, letra simples como
+  reserva e comportamento antigo por último. Online só título, artista,
+  álbum e duração. Fonte registrada aqui e no README; nenhum código de
+  terceiros novo, só a API pública.

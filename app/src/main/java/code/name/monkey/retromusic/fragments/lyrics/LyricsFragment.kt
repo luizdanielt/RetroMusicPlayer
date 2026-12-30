@@ -45,10 +45,13 @@ import code.name.monkey.retromusic.lyrics.LrcView
 import code.name.monkey.retromusic.model.AudioTagInfo
 import code.name.monkey.retromusic.model.Song
 import code.name.monkey.retromusic.util.FileUtils
+import code.name.monkey.retromusic.util.LrclibLyrics
 import code.name.monkey.retromusic.util.LyricUtil
 import code.name.monkey.retromusic.util.UriUtil
 import com.afollestad.materialdialogs.input.input
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jaudiotagger.audio.AudioFileIO
 import org.jaudiotagger.tag.FieldKey
 import java.io.File
@@ -337,16 +340,49 @@ class LyricsFragment : AbsMainActivityFragment(R.layout.fragment_lyrics),
     }
 
     private fun loadLyrics() {
-        lyricsType = if (!loadLRCLyrics()) {
-            binding.lyricsView.isVisible = false
-            loadNormalLyrics()
-            LyricsType.NORMAL_LYRICS
-        } else {
-            binding.normalLyrics.isVisible = false
-            binding.noLyricsFound.isVisible = false
-            binding.lyricsView.isVisible = true
-            LyricsType.SYNCED_LYRICS
+        if (loadLRCLyrics()) {
+            showSyncedLyrics()
+            return
         }
+        // Lado B: sem .lrc local, busca letra sincronizada no LRCLIB
+        // (cache local primeiro, rede em segundo plano).
+        val current = song
+        binding.lyricsView.isVisible = true
+        binding.lyricsView.setLabel(getString(R.string.ladob_lyrics_loading))
+        binding.normalLyrics.isVisible = false
+        binding.noLyricsFound.isVisible = false
+        lyricsType = LyricsType.NORMAL_LYRICS
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                LrclibLyrics.fetch(requireContext(), current)
+            }
+            if (_binding == null || song.id != current.id) return@launch
+            when {
+                result?.synced != null -> {
+                    binding.lyricsView.loadLrc(result.synced)
+                    showSyncedLyrics()
+                }
+                result?.plain != null -> {
+                    binding.lyricsView.isVisible = false
+                    binding.normalLyrics.isVisible = true
+                    binding.noLyricsFound.isVisible = false
+                    binding.normalLyrics.text = result.plain
+                    lyricsType = LyricsType.NORMAL_LYRICS
+                }
+                else -> {
+                    binding.lyricsView.isVisible = false
+                    loadNormalLyrics()
+                    lyricsType = LyricsType.NORMAL_LYRICS
+                }
+            }
+        }
+    }
+
+    private fun showSyncedLyrics() {
+        binding.normalLyrics.isVisible = false
+        binding.noLyricsFound.isVisible = false
+        binding.lyricsView.isVisible = true
+        lyricsType = LyricsType.SYNCED_LYRICS
     }
 
     override fun onResume() {

@@ -46,20 +46,20 @@
         <com.google.android.material.textview.MaterialTextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/barlow_condensed"
+            android:fontFamily="@font/barlow_condensed_semibold"
             android:includeFontPadding="false"
             android:text="LADO "
             android:textColor="?android:attr/textColorPrimary"
-            android:textSize="92sp" />
+            android:textSize="118sp" />
 
         <com.google.android.material.textview.MaterialTextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/barlow_condensed"
+            android:fontFamily="@font/barlow_condensed_semibold"
             android:includeFontPadding="false"
             android:text="B"
             android:textColor="@color/ladob_amber"
-            android:textSize="92sp" />
+            android:textSize="118sp" />
     </LinearLayout>
 
     <!-- Sulcos do disco: tres linhas, como as da logo -->
