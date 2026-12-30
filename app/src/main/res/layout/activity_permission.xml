@@ -6,6 +6,23 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/onboardingKicker"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/barlow_condensed"
+        android:letterSpacing="0.22"
+        android:paddingStart="32dp"
+        android:paddingTop="32dp"
+        android:paddingEnd="32dp"
+        android:text="@string/ladob_masthead_kicker"
+        android:textAllCaps="true"
+        android:textColor="@color/ladob_amber"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <code.name.monkey.retromusic.views.BaselineGridTextView
         android:id="@+id/appNameText"
         android:layout_width="0dp"
@@ -19,8 +36,8 @@
         android:textColor="?android:attr/textColorPrimary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:lineHeightHint="32sp" />
+        app:layout_constraintTop_toBottomOf="@+id/onboardingKicker"
+        app:lineHeightHint="40sp" />
 
     <View
         android:id="@+id/divider"
