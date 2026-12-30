@@ -97,3 +97,8 @@ direções e usar código aberto compatível com crédito. Como entrou na home:
 
 Regras que continuam: não é revista (sem edição/data/número/capa), nada de
 roxo, nada de clone de Spotify, acento âmbar padrão, cor da capa no Tocando.
+
+- Ajuste do Daniel no mockup: kicker da home não é a cidade ("fica meio
+  desconexo"). Virou "Som local · sem algoritmo" — conectado ao app, curto,
+  underground. O crédito "Feito por Daniel Tenório em Batalha, Alagoas"
+  continua na tela Sobre, porque ali é crédito, não kicker.

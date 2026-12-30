@@ -506,7 +506,7 @@
     <string name="pref_save_last_directory_summary">When switching to folder view, restore last used directory</string>
     <string name="pref_save_last_directory_title">Save Last Directory</string>
     <string name="ladob_open_source_section">Código aberto</string>
-    <string name="ladob_masthead_kicker">Batalha · Alagoas</string>
+    <string name="ladob_masthead_kicker">Som local · sem algoritmo</string>
     <string name="ladob_masthead_subtitle">Tua biblioteca, tuas regras.</string>
     <string name="ladob_about_title">Lado B</string>
     <string name="ladob_about_credit">Feito por Daniel Tenório em Batalha, Alagoas</string>

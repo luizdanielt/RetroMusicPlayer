@@ -529,7 +529,7 @@
     <string name="listing_files" translatable="false" />
 
     <string name="ladob_open_source_section">Open source</string>
-    <string name="ladob_masthead_kicker">Batalha · Alagoas</string>
+    <string name="ladob_masthead_kicker">Local sound · no algorithm</string>
     <string name="ladob_masthead_subtitle">Your library, your rules.</string>
     <string name="ladob_about_title">Lado B</string>
     <string name="ladob_about_credit">Made by Daniel Tenório in Batalha, Alagoas</string>
@@ -539,7 +539,7 @@
     <string name="ladob_about_repo_summary">Daniel\'s fork on GitHub — every version is built there</string>
     <string name="ladob_original_project">Original project</string>
     <string name="ladob_original_project_summary">Retro Music Player, the GPLv3 base of Lado B</string>
-    <string name="ladob_masthead_est">Est. 2026 · Batalha</string>
+    <string name="ladob_masthead_est">Est. 2026</string>
     <string name="ladob_index_history">01 — History</string>
     <string name="ladob_index_last_added">02 — Recently added</string>
     <string name="ladob_index_top_played">03 — Most played</string>
