@@ -102,3 +102,6 @@ roxo, nada de clone de Spotify, acento âmbar padrão, cor da capa no Tocando.
   desconexo"). Virou "Som local · sem algoritmo" — conectado ao app, curto,
   underground. O crédito "Feito por Daniel Tenório em Batalha, Alagoas"
   continua na tela Sobre, porque ali é crédito, não kicker.
+- Capa sempre quadrada 1:1, como capa de disco (pedido do Daniel no mockup:
+  "as imagens não estão quadradas que nem um disco, né?"). Nada de retângulo
+  largo cortando a arte na home nem nas listas de álbuns.
