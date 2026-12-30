@@ -77,3 +77,23 @@ Nada de roxo por padrão. Nada de gradiente neon. A cor viva é da capa, não da
   dia", data por extenso, número de edição, aba "Capa" (agora "Início") e seção
   "Na capa" (agora "Em destaque"). O conceito é player editorial/underground
   pessoal dele — tipografia, filetes e cor da capa ficam; a encenação sai.
+
+## v0.4 — folha de inspirações aprovada pelo Daniel (29/12/2026)
+
+Ele aprovou o moodboard inteiro ("gostei de tudo") e autorizou misturar as
+direções e usar código aberto compatível com crédito. Como entrou na home:
+
+- **A · Tipografia poster:** "LADO B" a 92sp condensado, B em âmbar, mandando
+  na tela; kicker "Batalha · Alagoas" e "Desde 2026" nos cantos.
+- **B · Catálogo P&B:** atalhos viraram índice numerado seco de loja de disco
+  (01 Histórico, 02 Adições recentes, 03 Mais tocadas, 04 Aleatório), linhas
+  planas sobre o preto separadas por filete fino, sem card.
+- **D/E · Poster laranja e preto / suíço:** bloco âmbar único com o subtítulo
+  em preto; títulos de seção como etiqueta âmbar com texto preto condensado.
+- **F · Brutalismo refinado:** cantos retos, moldura dura, contraste alto.
+- **H · Disco/aparelho:** sulcos sob o masthead (3 linhas, como as da logo).
+- **C/G · Zine/colagem:** capas grandes das seções com título-etiqueta por
+  cima do bloco, sem card genérico.
+
+Regras que continuam: não é revista (sem edição/data/número/capa), nada de
+roxo, nada de clone de Spotify, acento âmbar padrão, cor da capa no Tocando.

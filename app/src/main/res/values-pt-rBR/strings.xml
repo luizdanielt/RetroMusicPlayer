@@ -516,4 +516,9 @@
     <string name="ladob_about_repo_summary">Fork do Daniel no GitHub — cada versão é compilada lá</string>
     <string name="ladob_original_project">Projeto original</string>
     <string name="ladob_original_project_summary">Retro Music Player, a base GPLv3 do Lado B</string>
+    <string name="ladob_masthead_est">Desde 2026</string>
+    <string name="ladob_index_history">01 — Histórico</string>
+    <string name="ladob_index_last_added">02 — Adições recentes</string>
+    <string name="ladob_index_top_played">03 — Mais tocadas</string>
+    <string name="ladob_index_shuffle">04 — Aleatório</string>
 </resources>

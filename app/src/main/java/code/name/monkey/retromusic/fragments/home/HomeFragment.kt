@@ -184,10 +184,8 @@ class HomeFragment :
     }
 
     fun colorButtons() {
-        binding.history.elevatedAccentColor()
-        binding.lastAdded.elevatedAccentColor()
-        binding.topPlayed.elevatedAccentColor()
-        binding.actionShuffle.elevatedAccentColor()
+        // Lado B: atalhos sao indice de catalogo, planos sobre o preto.
+        // Sem fundo elevado: numero, nome e filete fazem o trabalho.
     }
 
     private fun checkForMargins() {
