@@ -182,11 +182,11 @@ object PreferenceUtil {
     ) = sharedPreferences.unregisterOnSharedPreferenceChangeListener(changeListener)
 
 
-    val baseTheme get() = sharedPreferences.getStringOrDefault(GENERAL_THEME, "auto")
+    val baseTheme get() = sharedPreferences.getStringOrDefault(GENERAL_THEME, "dark")
 
     fun getGeneralThemeValue(isSystemDark: Boolean): ThemeMode {
         val themeMode: String =
-            sharedPreferences.getStringOrDefault(GENERAL_THEME, "auto")
+            sharedPreferences.getStringOrDefault(GENERAL_THEME, "dark")
         return if (isBlackMode && isSystemDark && themeMode != "light") {
             ThemeMode.BLACK
         } else {
@@ -345,7 +345,7 @@ object PreferenceUtil {
 
     private val isBlackMode
         get() = sharedPreferences.getBoolean(
-            BLACK_THEME, false
+            BLACK_THEME, true
         )
 
     val isExtraControls
@@ -661,7 +661,7 @@ object PreferenceUtil {
 
     var albumCoverStyle: AlbumCoverStyle
         get() {
-            val id: Int = sharedPreferences.getInt(ALBUM_COVER_STYLE, 0)
+            val id: Int = sharedPreferences.getInt(ALBUM_COVER_STYLE, AlbumCoverStyle.Full.id)
             for (albumCoverStyle in AlbumCoverStyle.values()) {
                 if (albumCoverStyle.id == id) {
                     return albumCoverStyle
@@ -674,7 +674,7 @@ object PreferenceUtil {
 
     var nowPlayingScreen: NowPlayingScreen
         get() {
-            val id: Int = sharedPreferences.getInt(NOW_PLAYING_SCREEN_ID, 0)
+            val id: Int = sharedPreferences.getInt(NOW_PLAYING_SCREEN_ID, NowPlayingScreen.Gradient.id)
             for (nowPlayingScreen in NowPlayingScreen.values()) {
                 if (nowPlayingScreen.id == id) {
                     return nowPlayingScreen
@@ -810,10 +810,10 @@ object PreferenceUtil {
     val isCrossfadeEnabled get() = crossFadeDuration > 0
 
     val materialYou
-        get() = sharedPreferences.getBoolean(MATERIAL_YOU, VersionUtils.hasS())
+        get() = sharedPreferences.getBoolean(MATERIAL_YOU, false)
 
     val isCustomFont
-        get() = sharedPreferences.getBoolean(CUSTOM_FONT, false)
+        get() = sharedPreferences.getBoolean(CUSTOM_FONT, true)
 
     val isSnowFalling
         get() = sharedPreferences.getBoolean(SNOWFALL, false)

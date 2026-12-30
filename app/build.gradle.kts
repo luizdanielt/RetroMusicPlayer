@@ -20,9 +20,10 @@ android {
             useSupportLibrary = true
         }
 
-        applicationId = namespace
-        versionCode = 10703
-        versionName = "7.0.3"
+        // Lado B: fork pessoal do Retro Music Player (GPLv3), instala ao lado do original
+        applicationId = "br.daniel.ladob"
+        versionCode = 1
+        versionName = "0.1.0-ladob"
 
         buildConfigField("String", "GOOGLE_PLAY_LICENSING_KEY", "\"${getProperty(getProperties("../public.properties"), "GOOGLE_PLAY_LICENSE_KEY")}\"")
     }
@@ -50,8 +51,6 @@ android {
         }
         getByName("debug") {
             signingConfig = theSigningConfig
-            applicationIdSuffix = ".debug"
-            versionNameSuffix = " DEBUG"
         }
     }
 

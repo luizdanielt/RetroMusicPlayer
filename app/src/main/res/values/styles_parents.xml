@@ -24,6 +24,9 @@
         <item name="materialAlertDialogTheme">@style/MaterialAlertDialogTheme</item>
         <item name="materialButtonStyle">@style/MaterialButtonTheme</item>
         <item name="colorSurface">@color/darkColorSurface</item>
+        <item name="colorOnSurface">@color/ladob_offwhite</item>
+        <item name="android:textColorPrimary">@color/ladob_offwhite</item>
+        <item name="android:textColorSecondary">@color/ladob_offwhite_dim</item>
         <item name="android:windowBackground">?colorSurface</item>
         <item name="popupMenuStyle">@style/MaterialPopupMenuStyle</item>
         <item name="materialCardViewStyle">@style/Widget.Material3.CardView.Elevated</item>
@@ -39,7 +42,10 @@
         <item name="materialButtonStyle">@style/MaterialButtonTheme</item>
         <item name="colorSurface">@color/blackColorSurface</item>
         <item name="android:windowBackground">?colorSurface</item>
-        <item name="colorOnBackground">@color/blackColorSurface</item>
+        <item name="colorOnBackground">@color/ladob_offwhite</item>
+        <item name="colorOnSurface">@color/ladob_offwhite</item>
+        <item name="android:textColorPrimary">@color/ladob_offwhite</item>
+        <item name="android:textColorSecondary">@color/ladob_offwhite_dim</item>
         <item name="toolbarPopupTheme">@style/ThemeOverlay.Material3.Dark</item>
         <item name="popupMenuStyle">@style/MaterialPopupMenuStyle</item>
         <item name="materialCardViewStyle">@style/Widget.Material3.CardView.Elevated</item>

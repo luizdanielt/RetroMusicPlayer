@@ -5,14 +5,24 @@
     <color name="app_shortcut_default_foreground">#607d8b</color>
     <color name="app_shortcut_default_background">#f5f5f5</color>
     <color name="md_indigo_A400">#3D5AFE</color>
-    <color name="black_color">#202124</color>
+    <color name="black_color">#17171A</color>
 
-    <color name="darkColorPrimary">#202124</color>
-    <color name="darkColorSurface">#202124</color>
+    <!-- Lado B: identidade editorial/underground (preto quente, off-white, vermelho queimado) -->
+    <color name="ladob_black">#0E0E0F</color>
+    <color name="ladob_surface">#17171A</color>
+    <color name="ladob_offwhite">#F2F0EB</color>
+    <color name="ladob_offwhite_dim">#B9B4A8</color>
+    <color name="ladob_accent">#F4A623</color>
+    <color name="ladob_red">#C8402A</color>
+    <color name="ladob_accent_dark">#B97A12</color>
+    <color name="ladob_amber">#F4A623</color>
+
+    <color name="darkColorPrimary">#17171A</color>
+    <color name="darkColorSurface">#121214</color>
 
     <color name="lighterColorSurface">#dddddd</color>
 
-    <color name="blackColorSurface">#000000</color>
+    <color name="blackColorSurface">#0E0E0F</color>
 
     <color name="transparent">#00000000</color>
     <color name="semi_transparent">#20000000</color>
