@@ -170,7 +170,7 @@ class HomeFragment :
             findNavController().navigate(R.id.action_search, null, navOptions)
         }
         // Sem titulo na toolbar: o masthead editorial da home ja e a capa.
-        binding.appBarLayout.title = null
+        binding.appBarLayout.title = ""
     }
 
     private fun loadProfile() {
