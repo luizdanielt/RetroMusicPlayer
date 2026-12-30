@@ -68,7 +68,7 @@
         <item quantity="other">Albums</item>
     </plurals>
     <string name="always">Always</string>
-    <string name="app_share">Lado B, a music magazine that plays: https://github.com/luizdanielt/RetroMusicPlayer/releases</string>
+    <string name="app_share">Lado B, Daniel's own music player: https://github.com/luizdanielt/RetroMusicPlayer/releases</string>
     <string name="app_shortcut_shuffle_all_short">Shuffle</string>
     <string name="app_shortcut_top_tracks_short">Top Tracks</string>
     <string name="app_widget_big_name">Full Image</string>
@@ -164,7 +164,7 @@
     <string name="flat">Flat</string>
     <string name="folders">Folders</string>
     <string name="follow_system">Follow system</string>
-    <string name="for_you">Cover</string>
+    <string name="for_you">Home</string>
     <string name="full">Full</string>
     <string name="full_card">Full card</string>
     <string name="general_settings_summary">Change the theme and colors of the app</string>
@@ -459,7 +459,7 @@
     <string name="speech_not_supported">Sorry! Your device doesn\'t support speech input</string>
     <string name="speech_prompt">Search your library</string>
     <string name="stack">Stack</string>
-    <string name="suggestion_songs">On the cover</string>
+    <string name="suggestion_songs">Featured</string>
     <string name="support_development">Support development</string>
     <string name="swipe_to_unlock">Swipe to unlock</string>
     <string name="synced_lyrics">Synced lyrics</string>
@@ -495,7 +495,7 @@
     <string name="web_search">Web search</string>
     <string name="website">Website</string>
     <string name="website_summary">Check out our Website</string>
-    <string name="welcome">Today\'s edition,</string>
+    <string name="welcome">Hey, Daniel,</string>
     <string name="what_do_you_want_to_share">What do you want to share?</string>
     <string name="window">Window</string>
     <string name="x_has_been_set_as_ringtone">Set %1$s as your ringtone.</string>
@@ -529,8 +529,8 @@
     <string name="listing_files" translatable="false" />
 
     <string name="ladob_open_source_section">Open source</string>
-    <string name="ladob_masthead_kicker">Batalha · Alagoas — daily edition</string>
-    <string name="ladob_masthead_subtitle">A music magazine that plays. Your library, your rules.</string>
+    <string name="ladob_masthead_kicker">Batalha · Alagoas</string>
+    <string name="ladob_masthead_subtitle">Your library, your rules.</string>
     <string name="ladob_about_title">Lado B</string>
     <string name="ladob_about_credit">Made by Daniel Tenório in Batalha, Alagoas</string>
     <string name="ladob_about_manifesto">A personal, underground music player: editorial on the surface, album-coloured underneath. No account, no ads, no algorithm pushing playlists.</string>

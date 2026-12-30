@@ -1,7 +1,8 @@
 # Lado B — padrão visual
 
 Player pessoal do Daniel Tenório, a partir do Retro Music Player (GPLv3).
-Uma revista de música que toca: editorial e underground, bonito, sem cara de IA.
+Player editorial e underground do Daniel, bonito, sem cara de IA.
+Não é uma revista: nada de edição, número, data de capa ou metáfora de publicação.
 A cor da interface nasce da capa do álbum que está tocando.
 
 ## Paleta (única)
@@ -27,7 +28,7 @@ Nada de roxo por padrão. Nada de gradiente neon. A cor viva é da capa, não da
 
 - **Barlow Condensed SemiBold** (OFL): masthead, títulos de seção, kickers, botões da home.
   Caixa alta, `letterSpacing` 0,08–0,22 conforme o papel.
-- **Barlow Condensed Medium**: data/edição e subtítulos do masthead.
+- **Barlow Condensed Medium**: subtítulo do cabeçalho e textos editoriais de apoio.
 - **Manrope**: corpo de texto e listas.
 - Escala: masthead 64sp · título da Sobre 56sp · seção 23sp · kicker 13sp · corpo 14–16sp.
 
@@ -41,8 +42,8 @@ Nada de roxo por padrão. Nada de gradiente neon. A cor viva é da capa, não da
 
 ## Telas
 
-- **Início (capa da revista):** masthead “LADO B” com kicker “Batalha · Alagoas — edição
-  do dia”, data por extenso e número da edição; seções “Na capa”, “Recém-chegados à
+- **Início:** cabeçalho “LADO B” com kicker “Batalha · Alagoas”, filete âmbar e
+  subtítulo “Tua biblioteca, tuas regras.”; seções “Em destaque”, “Recém-chegados à
   coleção”, “Os mais tocados da casa”, “Virar o disco”.
 - **Tocando:** cartaz do álbum (tema Gradient), cor da tela vindo da capa.
 - **Sobre:** cabeçalho editorial, “Feito por Daniel Tenório em Batalha, Alagoas”,
@@ -60,7 +61,7 @@ Nada de roxo por padrão. Nada de gradiente neon. A cor viva é da capa, não da
 - Nome visível é **Lado B** em onboarding, toolbars, Sobre, compartilhamento,
   pastas de backup/letra (`LadoB/`) e strings de todos os idiomas. “Retro Music”
   só resta na atribuição ao projeto original e na licença GPLv3.
-- Toolbar da home sem título: o masthead é a capa; repetir o nome em cima é ruído.
+- Toolbar da home sem título: o cabeçalho já identifica o app; repetir é ruído.
 - Sobre sem card de equipe nem seção de apoio do projeto original: cabeçalho do
   Daniel, atribuição compacta, código-fonte do fork e licenças.
 - **Acento de marca é o âmbar `#F4A623` por padrão.** Material You (cor do papel
@@ -69,3 +70,10 @@ Nada de roxo por padrão. Nada de gradiente neon. A cor viva é da capa, não da
   ligou de propósito mantém a escolha.
 - Tipografia editorial referenciada pela família `@font/barlow_condensed`
   (Medium 500 / SemiBold 600), nunca pelo arquivo TTF solto.
+
+## v0.4 — conceito sem revista (correção do Daniel, 29/12/2026)
+
+- Daniel rejeitou a metáfora de revista: fora subtítulo de revista, "edição do
+  dia", data por extenso, número de edição, aba "Capa" (agora "Início") e seção
+  "Na capa" (agora "Em destaque"). O conceito é player editorial/underground
+  pessoal dele — tipografia, filetes e cor da capa ficam; a encenação sai.

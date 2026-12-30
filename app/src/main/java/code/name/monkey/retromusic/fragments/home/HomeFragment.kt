@@ -90,9 +90,6 @@ class HomeFragment :
 
         loadProfile()
         setupTitle()
-        binding.mastheadDate.text = java.text.SimpleDateFormat(
-            "EEEE · d 'de' MMMM", java.util.Locale.getDefault()
-        ).format(java.util.Date()).uppercase(java.util.Locale.getDefault())
         colorButtons()
         postponeEnterTransition()
         view.doOnPreDraw { startPostponedEnterTransition() }
@@ -169,7 +166,7 @@ class HomeFragment :
         binding.toolbar.setNavigationOnClickListener {
             findNavController().navigate(R.id.action_search, null, navOptions)
         }
-        // Sem titulo na toolbar: o masthead editorial da home ja e a capa.
+        // Sem titulo na toolbar: o cabecalho editorial da home ja identifica o app.
         binding.appBarLayout.title = ""
     }
 

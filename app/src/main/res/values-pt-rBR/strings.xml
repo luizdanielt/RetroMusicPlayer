@@ -68,7 +68,7 @@
         <item quantity="other">Álbuns</item>
     </plurals>
     <string name="always">Sempre</string>
-    <string name="app_share">Lado B, uma revista de música que toca: https://github.com/luizdanielt/RetroMusicPlayer/releases</string>
+    <string name="app_share">Lado B, o player do Daniel: https://github.com/luizdanielt/RetroMusicPlayer/releases</string>
     <string name="app_shortcut_shuffle_all_short">Embaralhar</string>
     <string name="app_shortcut_top_tracks_short">Melhores Músicas</string>
     <string name="app_widget_big_name">Imagem Inteira</string>
@@ -162,7 +162,7 @@
     <string name="flat">Plano</string>
     <string name="folders">Pastas</string>
     <string name="follow_system">Padrão do sistema</string>
-    <string name="for_you">Capa</string>
+    <string name="for_you">Início</string>
     <string name="full">Completo</string>
     <string name="full_card">Cartão completo</string>
     <string name="general_settings_summary">Alterar o tema e as cores do aplicativo</string>
@@ -455,7 +455,7 @@
     <string name="speech_not_supported">Desculpe! O seu dispositivo não suporta entrada de voz</string>
     <string name="speech_prompt">Pesquisar sua biblioteca</string>
     <string name="stack">Pilha</string>
-    <string name="suggestion_songs">Na capa</string>
+    <string name="suggestion_songs">Em destaque</string>
     <string name="support_development">Apoiar o desenvolvimento</string>
     <string name="swipe_to_unlock">Deslize para desbloquear</string>
     <string name="synced_lyrics">Letras sincronizadas</string>
@@ -491,7 +491,7 @@
     <string name="web_search">Pesquisar na internet</string>
     <string name="website">Site</string>
     <string name="website_summary">Confira nosso site</string>
-    <string name="welcome">Edição de hoje,</string>
+    <string name="welcome">E aí, Daniel,</string>
     <string name="what_do_you_want_to_share">O que você quer compartilhar?</string>
     <string name="window">Janela</string>
     <string name="x_has_been_set_as_ringtone">Definir %1$s como toque.</string>
@@ -506,8 +506,8 @@
     <string name="pref_save_last_directory_summary">When switching to folder view, restore last used directory</string>
     <string name="pref_save_last_directory_title">Save Last Directory</string>
     <string name="ladob_open_source_section">Código aberto</string>
-    <string name="ladob_masthead_kicker">Batalha · Alagoas — edição do dia</string>
-    <string name="ladob_masthead_subtitle">Uma revista de música que toca. Tua biblioteca, tuas regras.</string>
+    <string name="ladob_masthead_kicker">Batalha · Alagoas</string>
+    <string name="ladob_masthead_subtitle">Tua biblioteca, tuas regras.</string>
     <string name="ladob_about_title">Lado B</string>
     <string name="ladob_about_credit">Feito por Daniel Tenório em Batalha, Alagoas</string>
     <string name="ladob_about_manifesto">Um player pessoal e underground: editorial por fora, com a cor do álbum por dentro. Sem conta, sem anúncio, sem algoritmo empurrando playlist.</string>

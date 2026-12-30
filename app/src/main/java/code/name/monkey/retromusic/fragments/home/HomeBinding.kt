@@ -19,5 +19,4 @@ class HomeBinding(
     val recyclerView = homeBinding.homeContent.recyclerView
     val titleWelcome = homeBinding.imageLayout.titleWelcome
     val suggestions = homeBinding.homeContent.suggestions
-    val mastheadDate = homeBinding.homeContent.ladobMasthead.mastheadDate
 }
