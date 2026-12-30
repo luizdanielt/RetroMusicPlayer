@@ -126,3 +126,14 @@ roxo, nada de clone de Spotify, acento âmbar padrão, cor da capa no Tocando.
   reserva e comportamento antigo por último. Online só título, artista,
   álbum e duração. Fonte registrada aqui e no README; nenhum código de
   terceiros novo, só a API pública.
+
+## v0.7 — correção dos títulos de seção (30/12/2026)
+
+Causa raiz da regressão da 0.6: em `section_recycler_view.xml` o título
+estava `layout_width=0dp` + `layout_weight=0` numa LinearLayout, ou seja,
+largura zero — só a seta aparecia. Regra: etiqueta de seção é
+`wrap_content` abraçando o texto, com `Space` de peso 1 empurrando a seta
+pra direita; a RecyclerView da seção fecha com
+`layout_constraintBottom_toBottomOf=parent` pra não deixar buraco preto.
+Barlow Condensed também é aplicada via `ResourcesCompat.getFont` no
+masthead e nos títulos, não só no XML.

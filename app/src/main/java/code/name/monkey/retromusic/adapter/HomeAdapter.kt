@@ -20,6 +20,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatTextView
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.findFragment
 import androidx.navigation.findNavController
@@ -173,7 +174,10 @@ class HomeAdapter(private val activity: AppCompatActivity) :
 
     open class AbsHomeViewItem(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val recyclerView: RecyclerView = itemView.findViewById(R.id.recyclerView)
-        val title: AppCompatTextView = itemView.findViewById(R.id.title)
+        val title: AppCompatTextView = itemView.findViewById(R.id.title).also {
+            // Lado B: garante a Barlow Condensed na etiqueta da secao
+            it.typeface = ResourcesCompat.getFont(itemView.context, R.font.barlow_condensed_semibold)
+        }
         val clickableArea: ViewGroup = itemView.findViewById(R.id.clickable_area)
     }
 

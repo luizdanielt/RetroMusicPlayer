@@ -18,6 +18,8 @@ import android.os.Bundle
 import android.view.*
 import android.view.MenuItem.SHOW_AS_ACTION_IF_ROOM
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.os.bundleOf
 import androidx.core.view.doOnLayout
 import androidx.core.view.doOnPreDraw
@@ -81,6 +83,10 @@ class HomeFragment :
 
         setupTitle()
         colorButtons()
+        // Lado B: masthead poster em Barlow Condensed de verdade
+        val barlow = ResourcesCompat.getFont(requireContext(), R.font.barlow_condensed_semibold)
+        listOf(R.id.mastheadLado, R.id.mastheadB, R.id.mastheadKicker, R.id.mastheadSubtitle)
+            .forEach { id -> view.findViewById<TextView>(id)?.typeface = barlow }
         postponeEnterTransition()
         view.doOnPreDraw { startPostponedEnterTransition() }
         view.doOnLayout {

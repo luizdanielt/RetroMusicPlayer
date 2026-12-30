@@ -20,9 +20,8 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/title"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="0"
             android:layout_marginStart="16dp"
             android:layout_marginTop="18dp"
             android:layout_marginBottom="6dp"
@@ -32,12 +31,18 @@
             android:paddingEnd="10dp"
             android:paddingBottom="5dp"
             android:fontFamily="@font/barlow_condensed_semibold"
+            app:fontFamily="@font/barlow_condensed_semibold"
             android:letterSpacing="0.08"
             android:textAllCaps="true"
             android:textColor="@color/ladob_black"
             android:textSize="19sp"
             android:textStyle="bold"
             tools:text="@tools:sample/full_names" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
 
         <code.name.monkey.retromusic.views.AccentIcon
             android:id="@+id/arrow"
@@ -55,6 +60,7 @@
         android:overScrollMode="@integer/overScrollMode"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/clickable_area"
         tools:visibility="visible" />
 

@@ -1,5 +1,17 @@
 # Histórico de versões do Lado B
 
+## 0.7.0 — 30/12/2026
+
+Correção da regressão que eu vi no print da 0.6:
+
+- Títulos das seções da home de volta: na 0.6 eles sumiram porque o
+  título estava com largura 0dp e peso 0 — largura zero, só sobrava a
+  setinha. Agora a etiqueta âmbar abraça o texto de novo.
+- Fora os buracos pretos entre as seções: a lista de cada seção agora
+  fecha a altura da seção, sem espaço fantasma.
+- Masthead e etiquetas com a Barlow Condensed forçada no código, além
+  do layout, pra fonte condensada aparecer de verdade no aparelho.
+
 ## 0.6.0 — 29/12/2026
 
 Ajustes a partir dos prints da 0.4 no meu celular, mais as letras:
