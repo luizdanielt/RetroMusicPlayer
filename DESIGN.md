@@ -164,3 +164,29 @@ masthead e nos títulos, não só no XML.
   filete âmbar, capa quadrada, título papel e artista âmbar em Barlow
   caixa alta, cor da capa nos controles. Outros estilos viram código
   morto atrás da trava.
+
+## v0.9 — home imagem A + player imagem B (30/12/2026)
+
+Duas imagens aprovadas pelo Daniel viraram a referência literal:
+
+- **Home (imagem A):** kicker âmbar com filete; LADOB poster colado a
+  146sp enchendo a largura, B âmbar; linha "Discos · fitas · arquivo
+  local" com filete e quadrado âmbar; duas colunas — poster âmbar
+  "Tua biblioteca, tuas regras. / Sem playlist pronta. Só o que é teu."
+  e índice 01–04 (número âmbar, nome Barlow caixa alta, seta, filete);
+  seções com etiqueta âmbar e "Ver todos →"; artista com número âmbar
+  direto no canto da foto quadrada; álbum com código LB- direto na
+  capa, título condensado, artista e contagem com filete.
+- **Player (imagem B):** fundo = cor dominante da capa (Palette)
+  escurecida em gradiente até o preto; masthead central "LADO B." +
+  "Tocando agora"; capa quadrada grande com sombra dura âmbar
+  deslocada; título Barlow Condensed caixa alta gigante sobreposto à
+  base da capa; artista em etiqueta âmbar/texto preto; álbum–ano
+  pequeno à direita; progresso fino papel/âmbar com ponto âmbar;
+  controles aleatório/anterior/pause redondo âmbar/próxima/repetir;
+  secundária favorito/letra/fila/timer (cast fica no menu, onde o app
+  suporta); "Letra sincronizada" com a linha atual quando houver
+  letra sincronizada, toque abre a letra completa.
+- Limites honestos: sem blur real da capa (gradiente da cor dominante),
+  foto do artista não vira preto-e-branco sozinha, e título de 3 linhas
+  em tela curta pode apertar os controles.

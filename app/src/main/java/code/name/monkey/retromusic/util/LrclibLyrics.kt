@@ -73,7 +73,7 @@ object LrclibLyrics {
                 readTimeout = 8000
                 setRequestProperty(
                     "User-Agent",
-                    "LadoB/0.6 (https://github.com/luizdanielt/RetroMusicPlayer)"
+                    "LadoB/0.9 (https://github.com/luizdanielt/RetroMusicPlayer)"
                 )
             }
             if (connection.responseCode != HttpURLConnection.HTTP_OK) {

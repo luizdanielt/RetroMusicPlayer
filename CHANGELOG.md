@@ -1,5 +1,35 @@
 # Histórico de versões do Lado B
 
+## 0.9.0 — 30/12/2026
+
+Home e player refeitos a partir das duas imagens que eu aprovei — a 0.8
+não tinha chegado lá, e o cartão do player ficou feio no meu print
+(bloco preto no rodapé, vazio enorme, progresso estranho).
+
+- **Home igual à imagem aprovada**: masthead LADOB colado enchendo a
+  largura (B âmbar), kicker com filete, linha "Discos · fitas · arquivo
+  local" com filete e quadradinho âmbar. Abaixo, duas colunas: bloco
+  poster âmbar "Tua biblioteca, tuas regras." à esquerda e o índice
+  01–04 à direita, número âmbar, nome condensado, seta e filetes —
+  sem os ícones genéricos de antes. Número do artista e código LB-
+  do álbum direto na foto, sem caixinha escura atrás; álbum mostra
+  título, artista e contagem. "Ver todos →" no lugar da setinha solta.
+- **Player igual à imagem aprovada**: fundo na cor dominante da capa,
+  escurecida em gradiente; topo "LADO B. / Tocando agora"; capa
+  quadrada grande com sombra dura âmbar deslocada; título gigante em
+  Barlow Condensed caixa alta sobreposto à parte inferior da capa;
+  artista em etiqueta âmbar com texto preto; álbum/ano pequeno à
+  direita; progresso fino papel/âmbar com ponto âmbar e tempos;
+  controles equilibrados (aleatório, anterior, pause redondo âmbar
+  grande, próxima, repetir), fileira secundária (favorito, letra,
+  fila, timer) e, embaixo, "Letra sincronizada" com a linha atual da
+  letra quando houver letra sincronizada (.lrc, tag ou cache LRCLIB);
+  sem letra, convite discreto. Toque na capa ou na linha abre a letra
+  completa direto. Fora o bloco preto de cartão do rodapé.
+- Letras sincronizadas, sincronização com o PC (Wi-Fi e cabo, só
+  novos, com porcentagem, nunca apaga) e o estilo único oficial sem
+  seletor continuam como estavam.
+
 ## 0.8.0 — 30/12/2026
 
 - **Letra direta**: tocar na capa com o player expandido abre a letra

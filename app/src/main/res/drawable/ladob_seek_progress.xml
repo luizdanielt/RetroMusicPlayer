@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lado B: progresso fino - trilha papel apagada, tocado ambar. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <size android:height="3dp" />
+            <solid android:color="#66F2F0EB" />
+        </shape>
+    </item>
+    <item android:id="@android:id/secondaryProgress">
+        <shape android:shape="rectangle">
+            <size android:height="3dp" />
+            <solid android:color="#40F2F0EB" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <size android:height="3dp" />
+                <solid android:color="@color/ladob_amber" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

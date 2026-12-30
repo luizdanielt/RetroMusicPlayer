@@ -15,6 +15,10 @@
 package code.name.monkey.retromusic.fragments.player.card
 
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.graphics.ColorUtils
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.widget.Toolbar
@@ -22,6 +26,7 @@ import code.name.monkey.appthemehelper.util.ToolbarContentTintHelper
 import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.databinding.FragmentCardPlayerBinding
 import code.name.monkey.retromusic.extensions.drawAboveSystemBars
+import code.name.monkey.retromusic.extensions.setUpMediaRouteButton
 import code.name.monkey.retromusic.extensions.whichFragment
 import code.name.monkey.retromusic.fragments.base.AbsPlayerFragment
 import code.name.monkey.retromusic.fragments.player.PlayerAlbumCoverFragment
@@ -56,6 +61,18 @@ class CardFragment : AbsPlayerFragment(R.layout.fragment_card_player) {
     }
 
     override fun onColorChanged(color: MediaNotificationProcessor) {
+        // Lado B 0.9 (imagem B): fundo na cor dominante da capa,
+        // escurecida em gradiente ate o preto profundo da marca.
+        val cover = color.backgroundColor
+        val top = ColorUtils.blendARGB(cover, Color.BLACK, 0.45f)
+        val middle = ColorUtils.blendARGB(cover, Color.BLACK, 0.72f)
+        val bottom = ColorUtils.blendARGB(cover, Color.BLACK, 0.92f)
+        if (_binding != null) {
+            binding.playerBackground.background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(top, middle, bottom)
+            )
+        }
         playbackControlsFragment.setColor(color)
         lastColor = color.primaryTextColor
         libraryViewModel.updateColor(color.primaryTextColor)
@@ -78,7 +95,10 @@ class CardFragment : AbsPlayerFragment(R.layout.fragment_card_player) {
         _binding = FragmentCardPlayerBinding.bind(view)
         setUpSubFragments()
         setUpPlayerToolbar()
-        (binding.playbackControlsFragment.parent as View).drawAboveSystemBars()
+        binding.playbackControlsFragment.drawAboveSystemBars()
+        val barlow = ResourcesCompat.getFont(requireContext(), R.font.barlow_condensed_semibold)
+        view.findViewById<TextView>(R.id.playerMasthead)?.typeface = barlow
+        view.findViewById<TextView>(R.id.playerKicker)?.typeface = barlow
     }
 
     private fun setUpSubFragments() {
@@ -92,6 +112,7 @@ class CardFragment : AbsPlayerFragment(R.layout.fragment_card_player) {
     private fun setUpPlayerToolbar() {
         binding.playerToolbar.apply {
             inflateMenu(R.menu.menu_player)
+            requireContext().setUpMediaRouteButton(menu)
             setNavigationOnClickListener { requireActivity().onBackPressedDispatcher.onBackPressed() }
             setOnMenuItemClickListener(this@CardFragment)
 

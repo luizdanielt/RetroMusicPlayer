@@ -11,35 +11,60 @@
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  * See the GNU General Public License for more details.
  *
+ * This software is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+ * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
  */
 package code.name.monkey.retromusic.fragments.player.card
 
-import android.graphics.PorterDuff
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageButton
 import android.widget.SeekBar
 import android.widget.TextView
-import android.widget.Toast
-import code.name.monkey.appthemehelper.util.ATHUtil
-import code.name.monkey.appthemehelper.util.ColorUtil
-import code.name.monkey.appthemehelper.util.MaterialValueHelper
-import code.name.monkey.appthemehelper.util.TintHelper
+import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.findNavController
+import androidx.navigation.navOptions
 import code.name.monkey.retromusic.R
+import code.name.monkey.retromusic.activities.MainActivity
 import code.name.monkey.retromusic.databinding.FragmentCardPlayerPlaybackControlsBinding
-import code.name.monkey.retromusic.extensions.*
+import code.name.monkey.retromusic.dialogs.SleepTimerDialog
+import code.name.monkey.retromusic.extensions.showBounceAnimation
+import code.name.monkey.retromusic.fragments.LibraryViewModel
 import code.name.monkey.retromusic.fragments.base.AbsPlayerControlsFragment
-import code.name.monkey.retromusic.fragments.base.goToAlbum
+import code.name.monkey.retromusic.fragments.base.goToLyrics
 import code.name.monkey.retromusic.helper.MusicPlayerRemote
-import code.name.monkey.retromusic.util.PreferenceUtil
+import code.name.monkey.retromusic.model.lyrics.AbsSynchronizedLyrics
+import code.name.monkey.retromusic.model.lyrics.Lyrics
+import code.name.monkey.retromusic.util.LrclibLyrics
+import code.name.monkey.retromusic.util.LyricUtil
 import code.name.monkey.retromusic.util.color.MediaNotificationProcessor
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
+/**
+ * Lado B 0.9 (imagem B): progresso fino papel/ambar com ponto ambar,
+ * controles equilibrados (aleatorio, anterior, pause redondo ambar,
+ * proxima, repetir), fileira secundaria (favorito, letra, fila, timer)
+ * e uma linha da letra sincronizada quando houver (.lrc local, tag
+ * embutida ou cache LRCLIB). Titulo/artista/album ficam sobre a capa.
+ */
 class CardPlaybackControlsFragment :
     AbsPlayerControlsFragment(R.layout.fragment_card_player_playback_controls) {
 
-
     private var _binding: FragmentCardPlayerPlaybackControlsBinding? = null
     private val binding get() = _binding!!
+
+    private val libraryViewModel: LibraryViewModel by activityViewModel()
+
+    private var syncedLyrics: AbsSynchronizedLyrics? = null
 
     override val seekBar: SeekBar
         get() = binding.progressSlider
@@ -66,44 +91,117 @@ class CardPlaybackControlsFragment :
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentCardPlayerPlaybackControlsBinding.bind(view)
         setUpPlayPauseFab()
-        binding.title.isSelected = true
-        binding.text.isSelected = true
-        binding.title.setOnClickListener {
-            goToAlbum(requireActivity())
+        setUpSecondaryRow()
+        val barlow = ResourcesCompat.getFont(requireContext(), R.font.barlow_condensed_semibold)
+        binding.lyricLabel.typeface = barlow
+    }
+
+    private fun setUpSecondaryRow() {
+        binding.favoriteButton.setOnClickListener {
+            (parentFragment as? CardFragment)?.onFavoriteToggled()
+            it.postDelayed({ updateFavoriteIcon() }, 350)
+        }
+        binding.lyricsButton.setOnClickListener { goToLyrics(requireActivity()) }
+        binding.lyricBlock.setOnClickListener { goToLyrics(requireActivity()) }
+        binding.queueButton.setOnClickListener {
+            requireActivity().findNavController(R.id.fragment_container).navigate(
+                R.id.playing_queue_fragment,
+                null,
+                navOptions { launchSingleTop = true }
+            )
+            (requireActivity() as? MainActivity)?.collapsePanel()
+        }
+        binding.sleepButton.setOnClickListener {
+            SleepTimerDialog().show(parentFragmentManager, "SLEEP_TIMER")
         }
     }
 
-    private fun updateSong() {
-        val song = MusicPlayerRemote.currentSong
-        binding.title.text = song.title
-        
-        binding.text.setArtistLinks(song.artistName) { artistName ->
-            // TODO: Navigate to artist details when artistByName() is implemented
-            Toast.makeText(
-                requireContext(),
-                getString(R.string.go_to_artist) + ": $artistName",
-                Toast.LENGTH_SHORT
-            ).show()
+    private fun updateFavoriteIcon() {
+        if (_binding == null) return
+        val songId = MusicPlayerRemote.currentSong.id
+        lifecycleScope.launch(Dispatchers.IO) {
+            val isFavorite = libraryViewModel.isSongFavorite(songId)
+            withContext(Dispatchers.Main) {
+                if (_binding == null) return@withContext
+                binding.favoriteButton.setImageResource(
+                    if (isFavorite) R.drawable.ic_favorite else R.drawable.ic_favorite_border
+                )
+                binding.favoriteButton.imageTintList = ColorStateList.valueOf(
+                    ContextCompat.getColor(
+                        requireContext(),
+                        if (isFavorite) R.color.ladob_amber else R.color.ladob_offwhite
+                    )
+                )
+            }
         }
+    }
 
-        if (PreferenceUtil.isSongInfo) {
-            binding.songInfo.text = getSongInfo(MusicPlayerRemote.currentSong)
-            binding.songInfo.show()
-        } else {
-            binding.songInfo.hide()
+    /** Linha atual da letra sincronizada; sem letra, convite discreto. */
+    private fun loadSyncedLyricLine() {
+        val song = MusicPlayerRemote.currentSong
+        syncedLyrics = null
+        if (_binding != null) binding.lyricLine.text = ""
+        lifecycleScope.launch(Dispatchers.IO) {
+            val data = try {
+                val local = LyricUtil.getStringFromLrc(LyricUtil.getSyncedLyricsFile(song))
+                local.ifEmpty {
+                    LyricUtil.getEmbeddedSyncedLyrics(song.data)
+                        ?: LrclibLyrics.cached(requireContext(), song)?.synced
+                        ?: ""
+                }
+            } catch (e: Exception) {
+                ""
+            }
+            val parsed = if (data.isNotEmpty()) {
+                Lyrics.parse(song, data) as? AbsSynchronizedLyrics
+            } else {
+                null
+            }
+            withContext(Dispatchers.Main) {
+                if (_binding == null) return@withContext
+                syncedLyrics = parsed
+                if (parsed == null) {
+                    binding.lyricLine.text = getString(R.string.ladob_player_lyric_invite)
+                    binding.lyricLine.setTextColor(
+                        ContextCompat.getColor(requireContext(), R.color.ladob_offwhite_dim)
+                    )
+                } else {
+                    binding.lyricLine.setTextColor(
+                        ContextCompat.getColor(requireContext(), R.color.ladob_offwhite)
+                    )
+                    updateLyricLine(MusicPlayerRemote.songProgressMillis)
+                }
+            }
         }
+    }
+
+    private fun updateLyricLine(progress: Int) {
+        val lyrics = syncedLyrics ?: return
+        if (_binding == null) return
+        val line = lyrics.getLine(progress)
+        if (!line.isNullOrBlank() && binding.lyricLine.text.toString() != line) {
+            binding.lyricLine.text = line
+        }
+    }
+
+    override fun onUpdateProgressViews(progress: Int, total: Int) {
+        // Barra/tempos pela classe base; a linha da letra acompanha junto.
+        super.onUpdateProgressViews(progress, total)
+        updateLyricLine(progress)
     }
 
     override fun onServiceConnected() {
         updatePlayPauseDrawableState()
         updateRepeatState()
         updateShuffleState()
-        updateSong()
+        updateFavoriteIcon()
+        loadSyncedLyricLine()
     }
 
     override fun onPlayingMetaChanged() {
         super.onPlayingMetaChanged()
-        updateSong()
+        updateFavoriteIcon()
+        loadSyncedLyricLine()
     }
 
     override fun onPlayStateChanged() {
@@ -119,41 +217,23 @@ class CardPlaybackControlsFragment :
     }
 
     override fun setColor(color: MediaNotificationProcessor) {
-        if (!ATHUtil.isWindowBackgroundDark(requireContext())
-        ) {
-            lastPlaybackControlsColor = MaterialValueHelper.getSecondaryTextColor(activity, true)
-            lastDisabledPlaybackControlsColor =
-                MaterialValueHelper.getSecondaryDisabledTextColor(activity, true)
-        } else {
-            lastPlaybackControlsColor = MaterialValueHelper.getPrimaryTextColor(activity, false)
-            lastDisabledPlaybackControlsColor =
-                MaterialValueHelper.getPrimaryDisabledTextColor(activity, false)
-        }
-
+        // Lado B: acentos sempre ambar/papel sobre a cor da capa.
+        val paper = ContextCompat.getColor(requireContext(), R.color.ladob_offwhite)
+        val dim = ContextCompat.getColor(requireContext(), R.color.ladob_offwhite_dim)
+        lastPlaybackControlsColor = paper
+        lastDisabledPlaybackControlsColor = dim
         updateRepeatState()
         updateShuffleState()
         updatePrevNextColor()
-        updatePlayPauseColor()
-        updateProgressTextColor()
-
-        val colorFinal = if (PreferenceUtil.isAdaptiveColor) {
-            color.primaryTextColor
-        } else {
-            accentColor().ripAlpha()
-        }
-        binding.image.setColorFilter(colorFinal, PorterDuff.Mode.SRC_IN)
-        TintHelper.setTintAuto(
-            binding.mediaButton.playPauseButton,
-            MaterialValueHelper.getPrimaryTextColor(context, ColorUtil.isColorLight(colorFinal)),
-            false
+        binding.songTotalTime.setTextColor(dim)
+        binding.songCurrentProgress.setTextColor(dim)
+        binding.mediaButton.playPauseButton.backgroundTintList =
+            ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.ladob_amber))
+        binding.mediaButton.playPauseButton.imageTintList =
+            ColorStateList.valueOf(Color.BLACK)
+        volumeFragment?.setTintable(
+            ContextCompat.getColor(requireContext(), R.color.ladob_amber)
         )
-        TintHelper.setTintAuto(binding.mediaButton.playPauseButton, colorFinal, true)
-
-        volumeFragment?.setTintable(colorFinal)
-    }
-
-    private fun updatePlayPauseColor() {
-        // playPauseButton.setColorFilter(lastPlaybackControlsColor, PorterDuff.Mode.SRC_IN);
     }
 
     private fun setUpPlayPauseFab() {
@@ -168,17 +248,13 @@ class CardPlaybackControlsFragment :
     }
 
     private fun updatePlayPauseDrawableState() {
-        if (MusicPlayerRemote.isPlaying) {
-            binding.mediaButton.playPauseButton.setImageResource(R.drawable.ic_pause)
-        } else {
-            binding.mediaButton.playPauseButton.setImageResource(R.drawable.ic_play_arrow_white_32dp)
-        }
-    }
-
-    private fun updateProgressTextColor() {
-        val color = MaterialValueHelper.getPrimaryTextColor(context, false)
-        binding.songTotalTime.setTextColor(color)
-        binding.songCurrentProgress.setTextColor(color)
+        if (_binding == null) return
+        binding.mediaButton.playPauseButton.setImageResource(
+            if (MusicPlayerRemote.isPlaying) R.drawable.ic_pause
+            else R.drawable.ic_play_arrow_white_32dp
+        )
+        binding.mediaButton.playPauseButton.imageTintList =
+            ColorStateList.valueOf(Color.BLACK)
     }
 
     public override fun show() {}

@@ -85,25 +85,12 @@ class HomeFragment :
         colorButtons()
         // Lado B: masthead poster em Barlow Condensed de verdade
         val barlow = ResourcesCompat.getFont(requireContext(), R.font.barlow_condensed_semibold)
-        listOf(R.id.mastheadLado, R.id.mastheadB, R.id.mastheadKicker, R.id.mastheadSubtitle)
+        listOf(R.id.mastheadLado, R.id.mastheadB, R.id.mastheadKicker, R.id.mastheadSubtitle, R.id.posterTitle, R.id.posterBody)
             .forEach { id -> view.findViewById<TextView>(id)?.typeface = barlow }
         postponeEnterTransition()
         view.doOnPreDraw { startPostponedEnterTransition() }
-        view.doOnLayout {
-            adjustPlaylistButtons()
-        }
     }
 
-    private fun adjustPlaylistButtons() {
-        val buttons =
-            listOf(binding.history, binding.lastAdded, binding.topPlayed, binding.actionShuffle)
-        buttons.maxOf { it.lineCount }.let { maxLineCount ->
-            buttons.forEach { button ->
-                // Set the highest line count to every button for consistency
-                button.setLines(maxLineCount)
-            }
-        }
-    }
 
     private fun setupListeners() {
         binding.lastAdded.setOnClickListener {

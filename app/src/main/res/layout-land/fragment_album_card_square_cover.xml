@@ -1,28 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lado B: capa quadrada do cartao oficial, paisagem. -->
+<!-- Lado B 0.9 (imagem B): capa quadrada grande, sombra dura ambar
+     deslocada para direita/baixo, titulo condensado gigante sobreposto
+     a parte inferior da capa, artista em etiqueta ambar (texto preto) e
+     album/ano pequeno a direita. Toque na capa abre a letra direta. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/ladob_black">
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/coverShadow"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="104dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="300dp"
+        android:background="@color/ladob_amber"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0" />
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/player_image"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="72dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginStart="34dp"
+        android:layout_marginTop="88dp"
+        android:layout_marginEnd="40dp"
+        android:layout_marginBottom="316dp"
         android:scaleType="centerCrop"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.5"
+        app:layout_constraintVertical_bias="0"
         tools:ignore="ContentDescription"
         tools:srcCompat="@tools:sample/backgrounds/scenic[7]" />
 
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/playerTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="34dp"
+        android:layout_marginTop="-64dp"
+        android:layout_marginEnd="64dp"
+        android:autoSizeTextType="uniform"
+        app:autoSizeMaxTextSize="58sp"
+        app:autoSizeMinTextSize="34sp"
+        app:autoSizeStepGranularity="2sp"
+        android:ellipsize="end"
+        android:fontFamily="@font/barlow_condensed_semibold"
+        app:fontFamily="@font/barlow_condensed_semibold"
+        android:includeFontPadding="false"
+        android:lineSpacingMultiplier="0.92"
+        android:maxLines="3"
+        android:shadowColor="#66000000"
+        android:shadowDx="0"
+        android:shadowDy="2"
+        android:shadowRadius="6"
+        android:textAllCaps="true"
+        android:textColor="@color/ladob_offwhite"
+        android:textSize="58sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/player_image"
+        tools:text="Sign of the times" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/playerArtist"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="34dp"
+        android:layout_marginTop="10dp"
+        android:background="@color/ladob_amber"
+        android:ellipsize="end"
+        android:fontFamily="@font/barlow_condensed_semibold"
+        app:fontFamily="@font/barlow_condensed_semibold"
+        android:letterSpacing="0.12"
+        android:maxLines="1"
+        android:paddingStart="12dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="5dp"
+        android:textAllCaps="true"
+        android:textColor="@color/ladob_black"
+        android:textSize="21sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/playerTitle"
+        tools:text="Harry Styles" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/playerAlbum"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="34dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/barlow_condensed"
+        app:fontFamily="@font/barlow_condensed"
+        android:letterSpacing="0.22"
+        android:maxLines="1"
+        android:textAllCaps="true"
+        android:textColor="@color/ladob_offwhite_dim"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toBottomOf="@id/playerArtist"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="Fine Line — 2017" />
 </androidx.constraintlayout.widget.ConstraintLayout>

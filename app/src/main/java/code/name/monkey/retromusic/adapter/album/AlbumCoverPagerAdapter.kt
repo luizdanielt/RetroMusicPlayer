@@ -19,6 +19,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.os.BundleCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
@@ -148,6 +150,21 @@ class AlbumCoverPagerAdapter(
         override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
             super.onViewCreated(view, savedInstanceState)
             loadAlbumCover(albumCover = view.findViewById(R.id.player_image))
+            // Lado B 0.9 (imagem B): titulo gigante sobre a capa, artista
+            // em etiqueta ambar e album/ano a direita, por pagina do pager.
+            val barlow = ResourcesCompat.getFont(view.context, R.font.barlow_condensed_semibold)
+            view.findViewById<TextView>(R.id.playerTitle)?.apply {
+                text = song.title
+                typeface = barlow
+            }
+            view.findViewById<TextView>(R.id.playerArtist)?.apply {
+                text = song.artistName
+                typeface = barlow
+            }
+            view.findViewById<TextView>(R.id.playerAlbum)?.apply {
+                text = if (song.year > 0) "${song.albumName} — ${song.year}" else song.albumName
+                typeface = barlow
+            }
         }
 
         override fun onDestroyView() {

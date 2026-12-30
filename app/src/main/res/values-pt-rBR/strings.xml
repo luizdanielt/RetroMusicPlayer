@@ -517,10 +517,10 @@
     <string name="ladob_original_project">Projeto original</string>
     <string name="ladob_original_project_summary">Retro Music Player, a base GPLv3 do Lado B</string>
     <string name="ladob_masthead_est">Desde 2026</string>
-    <string name="ladob_index_history">01 — Histórico</string>
-    <string name="ladob_index_last_added">02 — Adições recentes</string>
-    <string name="ladob_index_top_played">03 — Mais tocadas</string>
-    <string name="ladob_index_shuffle">04 — Aleatório</string>
+    <string name="ladob_index_history">Histórico</string>
+    <string name="ladob_index_last_added">Adições recentes</string>
+    <string name="ladob_index_top_played">Mais tocadas</string>
+    <string name="ladob_index_shuffle">Aleatório</string>
     <string name="ladob_lyrics_loading">Buscando letra sincronizada…</string>
 
     <!-- Lado B: sincronizacao Wi-Fi LAN com o PC -->
@@ -548,5 +548,13 @@
     <string name="ladob_artist_number">%1$02d</string>
     <string name="ladob_artist_counts">%1$d faixas · %2$d álbuns</string>
     <string name="ladob_album_track_count">%1$d faixas</string>
+    <string name="ladob_masthead_archive">Discos · fitas · arquivo local</string>
+    <string name="ladob_poster_title">Tua biblioteca,\ntuas regras.</string>
+    <string name="ladob_poster_body">Sem playlist pronta.\nSó o que é teu.</string>
+    <string name="ladob_player_now_playing">Tocando agora</string>
+    <string name="ladob_player_synced_lyric">Letra sincronizada</string>
+    <string name="ladob_player_full_lyric">Letra completa</string>
+    <string name="ladob_player_lyric_invite">Toque na capa para ver a letra</string>
+    <string name="ladob_see_all">Ver todos →</string>
 </resources>
 

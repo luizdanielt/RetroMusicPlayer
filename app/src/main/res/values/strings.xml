@@ -540,10 +540,10 @@
     <string name="ladob_original_project">Original project</string>
     <string name="ladob_original_project_summary">Retro Music Player, the GPLv3 base of Lado B</string>
     <string name="ladob_masthead_est">Est. 2026</string>
-    <string name="ladob_index_history">01 — History</string>
-    <string name="ladob_index_last_added">02 — Recently added</string>
-    <string name="ladob_index_top_played">03 — Most played</string>
-    <string name="ladob_index_shuffle">04 — Shuffle all</string>
+    <string name="ladob_index_history">History</string>
+    <string name="ladob_index_last_added">Recently added</string>
+    <string name="ladob_index_top_played">Most played</string>
+    <string name="ladob_index_shuffle">Shuffle all</string>
     <string name="ladob_lyrics_loading">Searching synced lyrics…</string>
 
     <!-- Lado B: sincronizacao Wi-Fi LAN com o PC -->
@@ -571,5 +571,13 @@
     <string name="ladob_artist_number">%1$02d</string>
     <string name="ladob_artist_counts">%1$d tracks · %2$d albums</string>
     <string name="ladob_album_track_count">%1$d tracks</string>
+    <string name="ladob_masthead_archive">Records · tapes · local archive</string>
+    <string name="ladob_poster_title">Your library,\nyour rules.</string>
+    <string name="ladob_poster_body">No ready-made playlist.\nOnly what is yours.</string>
+    <string name="ladob_player_now_playing">Now playing</string>
+    <string name="ladob_player_synced_lyric">Synced lyrics</string>
+    <string name="ladob_player_full_lyric">Full lyrics</string>
+    <string name="ladob_player_lyric_invite">Tap the cover to see the lyrics</string>
+    <string name="ladob_see_all">See all →</string>
 </resources>
 

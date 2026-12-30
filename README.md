@@ -16,10 +16,14 @@ cartão, do meu jeito: tua biblioteca, tuas regras.
 
 - Preto profundo `#0E0E0F`, papel `#F2F0EB` e um único acento âmbar
   `#F4A623`. Nada de roxo por padrão, nada de clone de streaming.
-- Tela inicial tipo poster: LADO B gigante em Barlow Condensed, atalhos
-  como índice numerado de catálogo de loja de disco (01 Histórico,
-  02 Adições recentes, 03 Mais tocadas, 04 Aleatório), títulos de seção
-  como etiqueta âmbar e capas sempre quadradas, como capa de disco.
+- Tela inicial tipo poster: LADOB gigante em Barlow Condensed enchendo a
+  largura, bloco âmbar "Tua biblioteca, tuas regras." ao lado do índice
+  numerado de catálogo (01 Histórico, 02 Adições recentes, 03 Mais
+  tocadas, 04 Aleatório), etiquetas âmbar de seção, artistas numerados e
+  álbuns com código LB- na capa — sempre quadrada, como capa de disco.
+- Tela Tocando na cor da capa: capa quadrada com sombra dura âmbar,
+  título gigante sobreposto, artista em etiqueta âmbar, progresso fino
+  com ponto âmbar e a linha atual da letra sincronizada embaixo.
 - Logo própria: o "b" de sulcos concêntricos com o Play âmbar no vão.
 - Tela Tocando com a cor vindo da capa do álbum.
 - O padrão visual está registrado em [DESIGN.md](DESIGN.md) e o histórico

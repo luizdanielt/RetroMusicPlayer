@@ -1,82 +1,281 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lado B: atalhos como indice numerado de catalogo de loja de disco. -->
+<!-- Lado B 0.9 (imagem A): bloco poster ambar a esquerda, indice numerado
+     01-04 a direita com numero ambar, nome condensado, seta e filetes. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingBottom="8dp">
+    android:layout_marginTop="16dp"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="6dp">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/history"
-        style="@style/HomeActionButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="16dp"
-        android:text="@string/ladob_index_history"
-        app:icon="@drawable/ic_history" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.02"
+        android:background="@color/ladob_amber"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="14dp">
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:alpha="0.22"
-        android:background="?android:attr/textColorPrimary" />
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/lastAdded"
-        style="@style/HomeActionButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="0dp"
-        android:layout_marginEnd="16dp"
-        android:text="@string/ladob_index_last_added"
-        app:icon="@drawable/ic_library_add" />
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/posterTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/barlow_condensed_semibold"
+            app:fontFamily="@font/barlow_condensed_semibold"
+            android:includeFontPadding="false"
+            android:lineSpacingMultiplier="0.95"
+            android:text="@string/ladob_poster_title"
+            android:textAllCaps="true"
+            android:textColor="@color/ladob_black"
+            android:textSize="37sp" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:alpha="0.22"
-        android:background="?android:attr/textColorPrimary" />
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/topPlayed"
-        style="@style/HomeActionButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="0dp"
-        android:layout_marginEnd="16dp"
-        android:text="@string/ladob_index_top_played"
-        app:icon="@drawable/ic_trending_up" />
+        <View
+            android:layout_width="34dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="14dp"
+            android:background="@color/ladob_black" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:alpha="0.22"
-        android:background="?android:attr/textColorPrimary" />
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/actionShuffle"
-        style="@style/HomeActionButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="0dp"
-        android:layout_marginEnd="16dp"
-        android:text="@string/ladob_index_shuffle"
-        app:icon="@drawable/ic_shuffle" />
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/posterBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/barlow_condensed"
+            app:fontFamily="@font/barlow_condensed"
+            android:letterSpacing="0.08"
+            android:lineSpacingMultiplier="1.15"
+            android:text="@string/ladob_poster_body"
+            android:textAllCaps="true"
+            android:textColor="@color/ladob_black"
+            android:textSize="15sp" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:alpha="0.22"
-        android:background="?android:attr/textColorPrimary" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="→"
+            android:textColor="@color/ladob_black"
+            android:textSize="22sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.35"
+        android:orientation="vertical">
+            <LinearLayout
+                android:id="@+id/history"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="?attr/rectSelector"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="2dp">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/barlow_condensed_semibold"
+                    app:fontFamily="@font/barlow_condensed_semibold"
+                    android:text="01"
+                    android:textColor="@color/ladob_amber"
+                    android:textSize="19sp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/barlow_condensed"
+                    app:fontFamily="@font/barlow_condensed"
+                    android:letterSpacing="0.1"
+                    android:maxLines="2"
+                    android:text="@string/ladob_index_history"
+                    android:textAllCaps="true"
+                    android:textColor="@color/ladob_offwhite"
+                    android:textSize="20sp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="→"
+                    android:textColor="@color/ladob_offwhite_dim"
+                    android:textSize="18sp" />
+            </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="14dp"
+                android:alpha="0.28"
+                android:background="@color/ladob_offwhite" />
+            <LinearLayout
+                android:id="@+id/lastAdded"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="?attr/rectSelector"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="2dp">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/barlow_condensed_semibold"
+                    app:fontFamily="@font/barlow_condensed_semibold"
+                    android:text="02"
+                    android:textColor="@color/ladob_amber"
+                    android:textSize="19sp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/barlow_condensed"
+                    app:fontFamily="@font/barlow_condensed"
+                    android:letterSpacing="0.1"
+                    android:maxLines="2"
+                    android:text="@string/ladob_index_last_added"
+                    android:textAllCaps="true"
+                    android:textColor="@color/ladob_offwhite"
+                    android:textSize="20sp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="→"
+                    android:textColor="@color/ladob_offwhite_dim"
+                    android:textSize="18sp" />
+            </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="14dp"
+                android:alpha="0.28"
+                android:background="@color/ladob_offwhite" />
+            <LinearLayout
+                android:id="@+id/topPlayed"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="?attr/rectSelector"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="2dp">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/barlow_condensed_semibold"
+                    app:fontFamily="@font/barlow_condensed_semibold"
+                    android:text="03"
+                    android:textColor="@color/ladob_amber"
+                    android:textSize="19sp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/barlow_condensed"
+                    app:fontFamily="@font/barlow_condensed"
+                    android:letterSpacing="0.1"
+                    android:maxLines="2"
+                    android:text="@string/ladob_index_top_played"
+                    android:textAllCaps="true"
+                    android:textColor="@color/ladob_offwhite"
+                    android:textSize="20sp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="→"
+                    android:textColor="@color/ladob_offwhite_dim"
+                    android:textSize="18sp" />
+            </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="14dp"
+                android:alpha="0.28"
+                android:background="@color/ladob_offwhite" />
+            <LinearLayout
+                android:id="@+id/actionShuffle"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="?attr/rectSelector"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="2dp">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/barlow_condensed_semibold"
+                    app:fontFamily="@font/barlow_condensed_semibold"
+                    android:text="04"
+                    android:textColor="@color/ladob_amber"
+                    android:textSize="19sp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/barlow_condensed"
+                    app:fontFamily="@font/barlow_condensed"
+                    android:letterSpacing="0.1"
+                    android:maxLines="2"
+                    android:text="@string/ladob_index_shuffle"
+                    android:textAllCaps="true"
+                    android:textColor="@color/ladob_offwhite"
+                    android:textSize="20sp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⇄"
+                    android:textColor="@color/ladob_offwhite_dim"
+                    android:textSize="18sp" />
+            </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="14dp"
+                android:alpha="0.28"
+                android:background="@color/ladob_offwhite" />
+    </LinearLayout>
 </LinearLayout>

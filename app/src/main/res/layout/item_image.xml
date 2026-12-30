@@ -37,13 +37,16 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginTop="8dp"
-        android:background="@color/ladob_catalog_scrim"
         android:fontFamily="@font/barlow_condensed_semibold"
         android:letterSpacing="0.06"
-        android:paddingStart="6dp"
+        android:paddingStart="2dp"
         android:paddingTop="2dp"
-        android:paddingEnd="6dp"
+        android:paddingEnd="2dp"
         android:paddingBottom="2dp"
+        android:shadowColor="#CC000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="4"
         android:textColor="@color/ladob_amber"
         android:textSize="15sp"
         android:visibility="gone"
@@ -71,6 +74,25 @@
         tools:text="@tools:sample/full_names" />
 
     <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginEnd="8dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/barlow_condensed"
+        app:fontFamily="@font/barlow_condensed"
+        android:letterSpacing="0.1"
+        android:maxLines="1"
+        android:textAllCaps="true"
+        android:textColor="@color/ladob_offwhite_dim"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title" />
+
+    <com.google.android.material.textview.MaterialTextView
         android:id="@+id/countLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -82,7 +104,7 @@
         android:layout_marginStart="8dp"
         android:layout_marginTop="2dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/title" />
+        app:layout_constraintTop_toBottomOf="@id/text" />
 
     <View
         android:id="@+id/catalogRule"

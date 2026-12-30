@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Lado B 0.9 player (imagem B aprovada): fundo na cor da capa
+     (gradiente escurecido via Palette em CardFragment), capa quadrada
+     grande com sombra dura ambar, titulo gigante sobreposto, etiqueta
+     ambar do artista, progresso fino, controles equilibrados e linha
+     da letra sincronizada. Sem bloco preto de cartao no rodape. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/playerRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/ladob_black"
     android:clickable="true"
     android:focusable="true">
 
     <View
+        android:id="@+id/playerBackground"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/ladob_black" />
@@ -17,26 +25,14 @@
         android:name="code.name.monkey.retromusic.fragments.player.PlayerAlbumCoverFragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:layout="@layout/fragment_album_full_cover" />
-
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/cover_lyrics"
-        android:name="code.name.monkey.retromusic.fragments.player.CoverLyricsFragment"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_gravity="center"
-        android:elevation="20dp" />
-
-    <include layout="@layout/shadow_statusbar_toolbar" />
+        tools:layout="@layout/fragment_album_card_square_cover" />
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <include layout="@layout/shadow_statusbar_toolbar" />
-
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
@@ -52,24 +48,67 @@
                 android:background="@android:color/transparent"
                 app:navigationIcon="@drawable/ic_keyboard_arrow_down" />
         </LinearLayout>
+
+        <!-- Masthead central da imagem B: LADO B. / TOCANDO AGORA -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="30dp"
+            android:clickable="false"
+            android:focusable="false"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/playerMasthead"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/barlow_condensed_semibold"
+                    app:fontFamily="@font/barlow_condensed_semibold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.04"
+                    android:text="LADO B"
+                    android:textColor="@color/ladob_offwhite"
+                    android:textSize="32sp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/barlow_condensed_semibold"
+                    app:fontFamily="@font/barlow_condensed_semibold"
+                    android:includeFontPadding="false"
+                    android:text="."
+                    android:textColor="@color/ladob_amber"
+                    android:textSize="32sp" />
+            </LinearLayout>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/playerKicker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/barlow_condensed"
+                app:fontFamily="@font/barlow_condensed"
+                android:letterSpacing="0.42"
+                android:text="@string/ladob_player_now_playing"
+                android:textAllCaps="true"
+                android:textColor="@color/ladob_offwhite_dim"
+                android:textSize="11sp" />
+        </LinearLayout>
     </FrameLayout>
 
-    <com.google.android.material.card.MaterialCardView
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/playbackControlsFragment"
+        android:name="code.name.monkey.retromusic.fragments.player.card.CardPlaybackControlsFragment"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:layout_margin="8dp"
-        app:cardBackgroundColor="@color/ladob_black"
-        app:cardCornerRadius="0dp"
-        app:cardElevation="0dp"
-        app:strokeColor="@color/ladob_amber"
-        app:strokeWidth="1dp">
-
-        <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/playbackControlsFragment"
-            android:name="code.name.monkey.retromusic.fragments.player.card.CardPlaybackControlsFragment"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            tools:layout="@layout/fragment_card_player_playback_controls" />
-    </com.google.android.material.card.MaterialCardView>
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="0dp"
+        tools:layout="@layout/fragment_card_player_playback_controls" />
 </FrameLayout>
